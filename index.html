@@ -109,6 +109,9 @@
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                         Online
                     </span>
+                    <span id="bar-sync-status" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-700 text-slate-400 text-[10px]">
+                        Sync: aguardando
+                    </span>
                 </div>
             </div>
         </div>
@@ -903,7 +906,7 @@
             roundId: 'RODADA 01',
             roundStatus: 'open',
             isLiveOpen: false,
-            driveWebhookUrl: 'https://script.google.com/macros/s/AKfycbwhgPsFn3zCvVaRuVSWo2otfeXW45W_e2Ff7fpktKizS-TWCkBd3DI0wwa2DUpLV7K8/exec',
+            driveWebhookUrl: DEFAULT_WEBHOOK_URL,
             questionUrl: '',
             answerKeyUrl: '',
             submissions: [],
@@ -990,8 +993,24 @@
         }
 
         // ==================== PERSISTÊNCIA ====================
+       // ==================== PERSISTÊNCIA ====================
         let remoteSyncTimer = null;
         let lastDriveSyncAt = 0;
+        let lastAppliedUpdatedAt = 0;
+        let isSyncingRemote = false;
+        let autoSyncTimer = null;
+
+        function setSyncIndicator(label, tone = 'neutral') {
+            const el = document.getElementById('bar-sync-status');
+            if (!el) return;
+            const tones = {
+                ok: 'border-emerald-500/40 text-emerald-300 bg-emerald-950/50',
+                err: 'border-rose-500/40 text-rose-300 bg-rose-950/50',
+                neutral: 'border-slate-700 text-slate-400 bg-slate-900/90'
+            };
+            el.className = `hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] ${tones[tone] || tones.neutral}`;
+            el.textContent = label;
+        }
 
         function buildCompactSharedState() {
             const compactSubmissions = (state.submissions || []).map(s => ({
@@ -1091,104 +1110,93 @@
             drawRoulette(state.currentRotation || 0);
         }
 
-        async function loadStateFromDrive() {
+     async function loadStateFromDrive(silent = false) {
             const url = getActiveWebhookUrl();
             if (!url) return { ok: false, error: 'Webhook não configurado.' };
-            try {
-                const sep = url.indexOf('?') >= 0 ? '&' : '?';
-                const res = await fetch(`${url}${sep}action=get_site_state&_t=${Date.now()}`, {
-                    method: 'GET',
-                    cache: 'no-store'
-                });
-                const text = await res.text();
-                let data = null;
-                try { data = JSON.parse(text); } catch (e) { data = null; }
+            if (isSyncingRemote) return { ok: false, error: 'Sincronização já em andamento.' };
 
-                if (data && data.ok && data.state && typeof data.state === 'object') {
-                    lastDriveSyncAt = Date.now();
-                    applyRemoteState(data.state);
-                    return { ok: true, source: 'GET' };
+            isSyncingRemote = true;
+            try {
+                // 1) Tenta GET com action=get_site_state
+                try {
+                    const sep = url.indexOf('?') >= 0 ? '&' : '?';
+                    const res = await fetch(`${url}${sep}action=get_site_state&_t=${Date.now()}`, {
+                        method: 'GET',
+                        cache: 'no-store',
+                        redirect: 'follow'
+                    });
+                    const text = await res.text();
+                    let data = null;
+                    try { data = JSON.parse(text); } catch (e) { data = null; }
+
+                    if (data && data.ok && data.state && typeof data.state === 'object') {
+                        const remoteTs = Number(data.state.updatedAt || 0);
+                        setSyncIndicator('Sync: OK', 'ok');
+                        if (!silent || !remoteTs || remoteTs > lastAppliedUpdatedAt) {
+                            lastAppliedUpdatedAt = remoteTs || Date.now();
+                            lastDriveSyncAt = Date.now();
+                            applyRemoteState(data.state);
+                            return { ok: true, source: 'GET', updated: true };
+                        }
+                        return { ok: true, source: 'GET', updated: false };
+                    }
+                } catch (e) {
+                    if (!silent) console.warn('GET get_site_state falhou, tentando POST:', e);
                 }
 
-                // Fallback POST caso o Apps Script só responda get_site_state via POST
+                // 2) Fallback POST caso o Apps Script só responda get_site_state via POST
                 const postRes = await fetch(url, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'get_site_state' })
+                    body: JSON.stringify({ action: 'get_site_state' }),
+                    redirect: 'follow'
                 });
-                const postData = await postRes.json();
+                const postText = await postRes.text();
+                let postData = null;
+                try { postData = JSON.parse(postText); } catch (e) { postData = null; }
+
                 if (postData && postData.ok && postData.state && typeof postData.state === 'object') {
-                    lastDriveSyncAt = Date.now();
-                    applyRemoteState(postData.state);
-                    return { ok: true, source: 'POST' };
+                    const remoteTs = Number(postData.state.updatedAt || 0);
+                    setSyncIndicator('Sync: OK', 'ok');
+                    if (!silent || !remoteTs || remoteTs > lastAppliedUpdatedAt) {
+                        lastAppliedUpdatedAt = remoteTs || Date.now();
+                        lastDriveSyncAt = Date.now();
+                        applyRemoteState(postData.state);
+                        return { ok: true, source: 'POST', updated: true };
+                    }
+                    return { ok: true, source: 'POST', updated: false };
                 }
-                return { ok: false, error: 'Nenhum estado remoto encontrado no Drive.' };
+
+                setSyncIndicator('Sync: pendente', 'neutral');
+                return { ok: false, error: (postData && postData.error) || 'Nenhum estado remoto encontrado no Drive.' };
             } catch (e) {
-                console.warn('Falha ao carregar estado global do Drive:', e);
+                if (!silent) console.warn('Falha ao carregar estado global do Drive:', e);
+                setSyncIndicator('Sync: offline', 'err');
                 return { ok: false, error: e && e.message ? e.message : 'Falha de rede.' };
+            } finally {
+                isSyncingRemote = false;
             }
         }
 
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) {
-                    if (DEFAULT_WEBHOOK_URL && !state.driveWebhookUrl) {
-                        state.driveWebhookUrl = DEFAULT_WEBHOOK_URL;
-                    }
-                    return;
+        function startAutoSync() {
+            if (autoSyncTimer) clearInterval(autoSyncTimer);
+            autoSyncTimer = setInterval(() => {
+                if (!document.hidden && !state.isSpinning) {
+                    loadStateFromDrive(true);
                 }
-                const saved = JSON.parse(raw);
-                if (saved && typeof saved === 'object') {
-                    Object.assign(state, saved);
-                    if (!state.driveWebhookUrl && DEFAULT_WEBHOOK_URL) {
-                        state.driveWebhookUrl = DEFAULT_WEBHOOK_URL;
-                    }
-                    if (!Array.isArray(state.feedbacks)) state.feedbacks = [];
-                    state.isUnlocked = false;
-                    state.isSpinning = false;
-                }
-            } catch (e) {
-                console.warn('Falha ao carregar estado salvo:', e);
-            }
-        }
+            }, 15000);
 
-        function saveState() {
-            try {
-                const toSave = {
-                    theme: state.theme,
-                    welcomeMessage: state.welcomeMessage,
-                    adminPassword: state.adminPassword,
-                    deadline: state.deadline,
-                    liveDateTime: state.liveDateTime,
-                    nextRoundPeriod: state.nextRoundPeriod,
-                    roundId: state.roundId,
-                    roundStatus: state.roundStatus,
-                    isLiveOpen: state.isLiveOpen,
-                    driveWebhookUrl: state.driveWebhookUrl,
-                    questionUrl: state.questionUrl,
-                    answerKeyUrl: state.answerKeyUrl,
-                    submissions: state.submissions,
-                    sentByRound: state.sentByRound,
-                    scores: state.scores,
-                    history: state.history,
-                    feedbacks: state.feedbacks,
-                    notifications: state.notifications,
-                    currentWinner: state.currentWinner
-                };
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
-            } catch (e) {
-                // Se estourar a cota do localStorage por causa de PDFs/imagens grandes, salva sem imageData
-                try {
-                    const compact = buildCompactSharedState();
-                    compact.adminPassword = state.adminPassword;
-                    compact.driveWebhookUrl = state.driveWebhookUrl;
-                    compact.sentByRound = state.sentByRound;
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(compact));
-                } catch (err2) {
-                    console.warn('Falha ao salvar estado compacto:', err2);
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && !state.isSpinning) {
+                    loadStateFromDrive(true);
                 }
-            }
+            });
+            window.addEventListener('focus', () => {
+                if (!state.isSpinning) {
+                    loadStateFromDrive(true);
+                }
+            });
+        }
             pushStateToDriveDebounced();
         }
         // ==================== CARROSSEL DE DEPOIMENTOS & MODERAÇÃO ====================
@@ -1543,17 +1551,21 @@
                     btn.disabled = false;
                 }
             };
-        window.onload = async function() {
+     window.onload = async function() {
             loadState();
             syncUI();
             drawRoulette();
             startTestimonialCarousel();
             loadDailyMotivationQuote();
             refreshIcons();
-            const syncRes = await loadStateFromDrive();
+            const syncRes = await loadStateFromDrive(false);
             if (syncRes && syncRes.ok) {
                 showToast('Dados sincronizados com o Google Drive!', 'info');
+            } else if (getActiveWebhookUrl()) {
+                console.warn('Sincronização inicial falhou:', syncRes && syncRes.error);
+                showToast('Não foi possível sincronizar agora com o Drive.', 'error');
             }
+            startAutoSync();
         };
             reader.readAsDataURL(file);
         }
