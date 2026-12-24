@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discursiva Anônima — LIVE</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top center, #111c33 0%, #050b18 58%, #030711 100%);
+            color: #f8fafc;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .fade-in {
+            animation: fadeIn 0.22s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .surface-sharp {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(9, 15, 30, 0.98) 100%);
+            border: 1px solid rgba(100, 116, 139, 0.35);
+            box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-100">
+
+    <!-- ======================= CABEÇALHO ======================= -->
+    <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-slate-700/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-[68px] py-2 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo e Título -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/30 shrink-0 ring-1 ring-white/15">
+                    <i data-lucide="file-text" class="w-5 h-5 text-white"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-2 truncate">
+                        Discursiva Anônima
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-200 border border-rose-400/40">
+                            <span class="w-1.5 h-1.5 rounded-full bg-rose-400 mr-1.5 animate-pulse"></span>
+                            LIVE
+                        </span>
+                    </h1>
+                    <p class="text-[11px] text-slate-300 truncate">Sorteio e correção conjunta semanal</p>
+                </div>
+            </div>
+
+            <!-- Barra de Navegação -->
+            <nav class="flex flex-wrap items-center gap-1 p-1 rounded-2xl bg-slate-900 border border-slate-700/80">
+                <button type="button" onclick="switchTab('home')" id="tab-btn-home"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow-md shadow-indigo-600/30">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span>Início</span>
+                </button>
+                <button type="button" onclick="switchTab('submit')" id="tab-btn-submit"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-200 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span>Enviar discursiva</span>
+                </button>
+                <button type="button" onclick="switchTab('participant')" id="tab-btn-participant"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-200 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                    <span>Área do participante</span>
+                </button>
+                <button type="button" onclick="switchTab('roulette')" id="tab-btn-roulette"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-200 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="disc" class="w-3.5 h-3.5"></i>
+                    <span>Roleta</span>
+                </button>
+                <button type="button" onclick="switchTab('admin')" id="tab-btn-admin"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-200 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                    <span>Admin / Gestão</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Faixa Superior do Tema da Semana -->
+        <div class="border-t border-slate-800 bg-slate-900/95">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                    <span class="px-2 py-0.5 rounded bg-indigo-500/25 text-indigo-200 border border-indigo-400/40 text-[10px] font-bold uppercase tracking-wider shrink-0">
+                        Tema da Semana
+                    </span>
+                    <span id="bar-theme-text" class="text-white font-semibold truncate">
+                        ANPD — Desafios da educação pública brasileira na era digital.
+                    </span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span id="bar-countdown-pill" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 font-mono font-bold text-[11px]">
+                        <i data-lucide="clock" class="w-3 h-3"></i>
+                        <span id="bar-countdown-text">--:--:--</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-100 text-[11px] font-medium">
+                        <i data-lucide="layers" class="w-3 h-3 text-emerald-400"></i>
+                        <span id="bar-count-text">0 enviadas</span>
+                    </span>
+                    <button type="button" onclick="syncRemoteSafe(true)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] text-indigo-200 font-semibold">
+                        Sincronizar
+                    </button>
+                    <span class="inline-flex items-center gap-1 text-emerald-400 font-semibold text-[11px]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================= CONTEÚDO PRINCIPAL ======================= -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ======================= ABA 1: INÍCIO ======================= -->
+        <section id="section-home" class="fade-in space-y-6">
+            <!-- Mensagem do Dia -->
+            <div class="p-5 sm:p-6 rounded-2xl surface-sharp border-amber-400/40">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+                        <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i>
+                        Mensagem do Dia
+                    </h3>
+                    <span id="daily-quote-date" class="text-xs font-mono font-semibold text-slate-300">--/--/----</span>
+                </div>
+                <p id="daily-quote-text" class="text-sm sm:text-base font-semibold text-white leading-relaxed">
+                    "A constância nos dias comuns é o que separa quem tenta de quem assume o cargo."
+                </p>
+                <div class="mt-2 flex items-center justify-between gap-2 text-xs text-slate-300">
+                    <span id="daily-quote-tag" class="text-indigo-300 font-semibold">Concursos • Resiliência</span>
+                </div>
+            </div>
+
+            <!-- Hero Principal -->
+            <div class="p-6 sm:p-8 rounded-2xl surface-sharp border-indigo-400/35">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-200 border border-indigo-400/40 mb-3">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    Rodada Vigente: <span id="home-round-id" class="font-mono text-white">RODADA 01</span>
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">Bem-vindo(a) à Correção de Discursiva Anônima</h2>
+                <p id="home-hero-theme" class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-indigo-200 mb-3">
+                    TEMA: LEI GERAL DE PROTEÇÃO DE DADOS PESSOAIS (ARTS. 1º AO 10 DA LEI Nº 13.709/2018)
+                </p>
+                <p id="home-welcome-message" class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-4xl">
+                    Envie sua discursiva sem se identificar, receba um código secreto e acompanhe o sorteio e a correção conjunta ao vivo na LIVE.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <a id="home-question-download-btn" href="#" target="_blank" rel="noopener noreferrer"
+                        class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white shadow-lg shadow-emerald-600/25 flex items-center gap-2 transition-all">
+                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                        Baixar questão discursiva
+                    </a>
+                    <button type="button" onclick="switchTab('submit')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-bold text-white shadow-lg shadow-indigo-600/25 flex items-center gap-2 transition-all">
+                        <i data-lucide="upload" class="w-4 h-4"></i>
+                        Enviar minha discursiva
+                    </button>
+                    <button type="button" onclick="switchTab('participant')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sm font-semibold text-white flex items-center gap-2 transition-all">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                        Ir para Área do participante
+                    </button>
+                    <!-- Botão do Grupo do WhatsApp (configurado pelo ADM) -->
+                    <a id="home-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="return handleWhatsappClick(event)"
+                        class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white shadow-lg shadow-emerald-600/25 flex items-center gap-2 transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Entrar no Grupo do WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Linha do Processo da Dinâmica -->
+            <div class="p-5 sm:p-6 rounded-2xl surface-sharp space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-sm font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+                            <i data-lucide="git-commit-horizontal" class="w-4 h-4 text-indigo-400"></i>
+                            Linha do Processo da Dinâmica
+                        </h3>
+                        <p id="process-mode-caption" class="text-xs text-slate-300 mt-0.5">Automática por datas, publicação, sorteio, notas e status da rodada</p>
+                    </div>
+                    <span id="process-current-phase-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/50">
+                        <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+                        Fase atual: Rodada Iniciada
+                    </span>
+                </div>
+
+                <div id="process-timeline-track" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-700/70 text-xs text-slate-300">
+                    <div class="flex flex-wrap items-center gap-4 font-medium">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>Concluída</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-300 ring-2 ring-amber-300/30"></span>Fase Atual</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-600 border border-slate-500"></span>Aguardando</span>
+                    </div>
+                    <span>Próxima rodada prevista: <strong id="home-next-round-timeline" class="text-sky-300 font-bold">A confirmar</strong></span>
+                </div>
+            </div>
+
+            <!-- Cronograma das Próximas 5 Discursivas -->
+            <div class="p-5 sm:p-6 rounded-2xl surface-sharp space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-indigo-200 flex items-center gap-2">
+                        <i data-lucide="calendar-range" class="w-4 h-4 text-indigo-400"></i>
+                        Cronograma — Previsão das Próximas 5 Discursivas
+                    </h3>
+                    <span class="text-xs text-slate-300">Editado pelo administrador em Gestão</span>
+                </div>
+                <div class="overflow-x-auto rounded-xl border border-slate-700/70">
+                    <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-slate-800/90 border-b border-slate-700 text-slate-200 uppercase text-[11px] tracking-wider">
+                                <th class="py-2.5 px-3 w-20">Ordem</th>
+                                <th class="py-2.5 px-3">Tema Previsto</th>
+                                <th class="py-2.5 px-3 w-44">Data Prevista</th>
+                            </tr>
+                        </thead>
+                        <tbody id="home-schedule-5-body" class="divide-y divide-slate-800 text-white bg-slate-950/60"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Estatísticas do Projeto -->
+            <div class="space-y-3">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-400"></i>
+                    Estatísticas do Projeto (Transparência & Resultados)
+                </h3>
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
+                    <div class="p-5 rounded-2xl surface-sharp">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 mb-1 flex items-center gap-1.5">
+                            <i data-lucide="repeat" class="w-3.5 h-3.5"></i>Total de Rodadas
+                        </p>
+                        <p id="stat-total-rounds" class="text-2xl sm:text-3xl font-black text-white">1</p>
+                        <p class="text-[11px] text-slate-300 mt-1">Edições realizadas/ativas</p>
+                    </div>
+                    <div class="p-5 rounded-2xl surface-sharp">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-sky-300 mb-1 flex items-center gap-1.5">
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i>Discursivas Enviadas
+                        </p>
+                        <p id="stat-total-submitted" class="text-2xl sm:text-3xl font-black text-white">0</p>
+                        <p class="text-[11px] text-slate-300 mt-1">Total acumulado nas rodadas</p>
+                    </div>
+                    <div class="p-5 rounded-2xl surface-sharp">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-1 flex items-center gap-1.5">
+                            <i data-lucide="file-check" class="w-3.5 h-3.5"></i>Discursiva Corrigida
+                        </p>
+                        <p id="stat-total-corrected" class="text-2xl sm:text-3xl font-black text-white">0</p>
+                        <p class="text-[11px] text-slate-300 mt-1">Sorteadas na roleta (LIVE)</p>
+                    </div>
+                    <div class="p-5 rounded-2xl surface-sharp">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1 flex items-center gap-1.5">
+                            <i data-lucide="award" class="w-3.5 h-3.5"></i>Média Geral de Notas
+                        </p>
+                        <p id="stat-avg-score" class="text-2xl sm:text-3xl font-black text-amber-300">--</p>
+                        <p class="text-[11px] text-slate-300 mt-1">Todas as notas finais (0 a 20)</p>
+                    </div>
+                    <div class="p-5 rounded-2xl surface-sharp col-span-2 lg:col-span-1">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1 flex items-center gap-1.5">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>Próxima Rodada
+                        </p>
+                        <p id="home-next-round-text" class="text-sm sm:text-base font-extrabold text-white mt-1">A confirmar</p>
+                        <p class="text-[11px] text-slate-300 mt-1">Agenda prevista</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Temas Abordados nas Rodadas + Datas -->
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="p-5 rounded-2xl surface-sharp">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1 flex items-center gap-1.5">
+                        <i data-lucide="timer" class="w-3.5 h-3.5"></i>Prazo de Envio
+                    </p>
+                    <p id="home-deadline-text" class="text-sm font-bold text-white">Não definido</p>
+                </div>
+                <div class="p-5 rounded-2xl surface-sharp">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-1 flex items-center gap-1.5">
+                        <i data-lucide="video" class="w-3.5 h-3.5"></i>Agenda da LIVE Online
+                    </p>
+                    <p id="home-live-text" class="text-sm font-bold text-white">Aguardando agendamento</p>
+                </div>
+                <div class="p-5 rounded-2xl surface-sharp">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 mb-1 flex items-center gap-1.5">
+                        <i data-lucide="book-open" class="w-3.5 h-3.5"></i>Temas Abordados
+                    </p>
+                    <div id="stat-themes-list" class="flex flex-wrap gap-1.5 mt-1.5"></div>
+                </div>
+            </div>
+
+            <!-- Carrossel de Depoimentos dos Participantes -->
+            <div class="p-6 rounded-2xl surface-sharp border-emerald-400/30">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+                        <i data-lucide="message-square-quote" class="w-4 h-4 text-emerald-400"></i>
+                        Depoimentos de Participantes (Dinâmica Gratuita)
+                    </h3>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="prevTestimonial()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white transition-all" aria-label="Depoimento anterior">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="nextTestimonial()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white transition-all" aria-label="Próximo depoimento">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="testimonial-card" class="min-h-[84px] flex flex-col justify-center fade-in">
+                    <p id="testimonial-text" class="text-sm sm:text-base italic font-medium text-white leading-relaxed mb-3"></p>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span id="testimonial-author" class="font-bold text-emerald-300"></span>
+                        <div id="testimonial-dots" class="flex items-center gap-1.5"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final da Página: Notificações por E-mail & Grupo do WhatsApp -->
+            <div class="p-6 sm:p-8 rounded-2xl surface-sharp border-emerald-400/35 flex flex-col md:flex-row items-center justify-between gap-5">
+                <div class="space-y-1.5 text-center md:text-left">
+                    <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center justify-center md:justify-start gap-2">
+                        <i data-lucide="bell-ring" class="w-5 h-5 text-emerald-400"></i>
+                        Fique por dentro das rodadas e da LIVE
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
+                        Cadastre seu e-mail para receber alertas automáticos ou entre diretamente no nosso grupo do WhatsApp.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+                    <a id="footer-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="return handleWhatsappClick(event)"
+                        class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white shadow-lg shadow-emerald-600/25 flex items-center gap-2 transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Entrar no Grupo do WhatsApp
+                    </a>
+                    <button type="button" onclick="openNotifyModal()"
+                        class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-bold text-white shadow-lg shadow-indigo-600/25 flex items-center gap-2 transition-all">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        Notificações por E-mail
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= ABA 2: ENVIAR DISCURSIVA ======================= -->
+        <section id="section-submit" class="hidden fade-in space-y-5 max-w-2xl mx-auto">
+            <div id="submit-countdown-card" class="hidden p-4 sm:p-5 rounded-2xl surface-sharp border-amber-400/40 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+                        <i data-lucide="timer" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Prazo para Envio</p>
+                        <p class="text-xs text-slate-300">Tempo restante para enviar sua discursiva</p>
+                    </div>
+                </div>
+                <div id="submit-countdown-display" class="px-4 py-2 rounded-xl bg-slate-950 border border-amber-400/40 font-mono text-lg sm:text-xl font-black tracking-wider text-amber-200">--:--:--</div>
+            </div>
+
+            <div class="p-6 sm:p-8 rounded-2xl surface-sharp space-y-5">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                        <i data-lucide="eye-off" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-extrabold text-white">Envio 100% Anônimo</h2>
+                        <p class="text-xs text-slate-300">Não pedimos seu nome, e-mail ou qualquer identificação.</p>
+                    </div>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-xl bg-indigo-950/50 border border-indigo-400/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-200 flex items-center gap-1.5">
+                            <i data-lucide="file-down" class="w-4 h-4"></i>Passo 1 — Baixe a Questão Discursiva
+                        </p>
+                        <p id="submit-question-status" class="text-xs text-slate-200">Leia a proposta da rodada antes de redigir e enviar sua resposta abaixo.</p>
+                    </div>
+                    <a id="submit-question-download-btn" href="#" target="_blank" rel="noopener noreferrer"
+                        class="hidden shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white shadow-lg shadow-indigo-600/25 transition-all">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>Baixar Questão (Drive)
+                    </a>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-xl bg-amber-500/15 border border-amber-400/60 text-xs sm:text-sm text-amber-50 space-y-2">
+                    <p class="font-extrabold text-amber-300 uppercase tracking-wide flex items-center gap-2">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>AVISO IMPORTANTE — LEIA ANTES DE ENVIAR
+                    </p>
+                    <p>O <strong>código gerado neste envio</strong> (ex.: <span class="font-mono font-bold text-emerald-300 bg-slate-950/70 px-1.5 py-0.5 rounded">DISC-7749</span>) será a sua <strong>SENHA</strong> para acesso à <strong>Área do participante</strong> (liberada <strong>somente após o início da LIVE online ou autorização do ADM</strong>).</p>
+                    <p class="text-rose-200 font-medium"><strong>Antes do início da LIVE:</strong> se você digitar a senha gerada na Área do participante, o acesso será negado e você deverá aguardar o início da LIVE.</p>
+                </div>
+
+                <div id="round-closed-alert" class="hidden p-4 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-sm text-center font-semibold space-y-2">
+                    <p>Os envios estão bloqueados (rodada encerrada, prazo expirado ou LIVE iniciada).</p>
+                    <button type="button" onclick="switchTab('participant')" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">
+                        Acessar Área do participante
+                    </button>
+                </div>
+
+                <form id="upload-form" onsubmit="handleUploadSubmit(event)" class="space-y-4">
+                    <div id="dropzone" onclick="document.getElementById('essay-file-input').click()"
+                        class="border-2 border-dashed border-slate-600 hover:border-indigo-400 bg-slate-950/70 hover:bg-slate-950 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all">
+                        <input type="file" id="essay-file-input" accept="image/*,application/pdf" class="hidden" onchange="handleFileSelect(event)">
+                        <div id="upload-placeholder" class="space-y-2">
+                            <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-500/15 text-indigo-300 flex items-center justify-center">
+                                <i data-lucide="image-plus" class="w-6 h-6"></i>
+                            </div>
+                            <p class="text-sm font-semibold text-white">Clique para enviar foto ou PDF da discursiva</p>
+                            <p class="text-xs text-slate-300">JPG, PNG, WEBP ou PDF</p>
+                        </div>
+                        <div id="upload-preview-container" class="hidden space-y-3">
+                            <img id="upload-preview-img" src="" alt="Prévia" class="max-h-60 mx-auto rounded-xl border border-slate-700 hidden">
+                            <p id="upload-file-info" class="text-xs text-emerald-300 font-medium"></p>
+                            <button type="button" onclick="event.stopPropagation(); resetUploadForm();" class="text-xs text-slate-300 hover:text-rose-300 underline">Trocar arquivo</button>
+                        </div>
+                    </div>
+                    <button type="submit" id="btn-submit-essay" disabled
+                        class="w-full py-3.5 px-6 rounded-xl font-bold text-white bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed transition-all shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i><span>Enviar Discursiva Anônima</span>
+                    </button>
+                </form>
+
+                <div id="upload-success-box" class="hidden p-6 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 text-center space-y-3 fade-in">
+                    <div class="w-11 h-11 mx-auto rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 flex items-center justify-center">
+                        <i data-lucide="check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-extrabold text-white">Discursiva recebida com sigilo!</h3>
+                    <p class="text-xs text-slate-200">Anote sua senha de acesso (liberada somente após o início da LIVE ou autorização do ADM):</p>
+                    <div id="generated-code-display" class="inline-block px-6 py-2.5 rounded-xl bg-slate-950 border border-emerald-500/40 text-2xl font-mono font-black tracking-widest text-emerald-300 select-all">DISC-0000</div>
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                        <button type="button" onclick="copyGeneratedCode()" class="text-xs font-semibold text-emerald-300 hover:text-emerald-200 underline">Copiar código</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= ABA 3: ÁREA DO PARTICIPANTE ======================= -->
+        <section id="section-participant" class="hidden fade-in space-y-6">
+            <div class="p-6 rounded-2xl surface-sharp space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-white">Área do participante — LIVE Online</h2>
+                        <p class="text-xs text-slate-300">Liberada <strong>somente após o início da LIVE online ou autorização do ADM</strong>. Avaliação total de <strong>20 pontos</strong> (Conteúdo 13 • Gramática 5 • Estrutura 2).</p>
+                    </div>
+                    <span id="live-access-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40">
+                        Aguardando início da LIVE / autorização do ADM
+                    </span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="participant-code-input" placeholder="Ex.: DISC-7749"
+                        class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono uppercase text-white focus:outline-none focus:border-indigo-500">
+                    <button type="button" onclick="unlockParticipantArea()"
+                        class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-bold text-white transition-all">
+                        Desbloquear Área do Participante
+                    </button>
+                </div>
+
+                <div id="participant-lock-notice" class="p-4 rounded-xl bg-slate-950/80 border border-amber-400/40 text-xs text-amber-200 flex items-center gap-2">
+                    <i data-lucide="lock" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                    <span id="participant-lock-message">Área bloqueada. Você não está autorizado antes do início da LIVE — aguarde o início da LIVE online ou autorização do ADM.</span>
+                </div>
+
+                <div id="participant-unlocked-panel" class="hidden pt-4 border-t border-slate-700/70 grid sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-700/70 space-y-2.5">
+                        <h3 class="text-xs font-bold uppercase text-indigo-300">Discursiva Sorteada & Padrão</h3>
+                        <p id="winner-download-status" class="text-xs text-slate-300">Aguardando o sorteio na LIVE ao vivo.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" id="winner-download-btn" onclick="downloadCurrentWinnerEssay()"
+                                class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>Baixar Sorteada
+                            </button>
+                            <a id="answer-key-download-btn" href="#" target="_blank" rel="noopener noreferrer"
+                                class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white">
+                                <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>Padrão de Resposta
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-700/70 space-y-3">
+                        <h3 class="text-xs font-bold uppercase text-amber-300">Avaliar Discursiva Sorteada (0 a 20)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <div>
+                                <label class="block text-[10px] text-slate-300 mb-1">Conteúdo (0–13)</label>
+                                <input type="number" id="participant-score-content" min="0" max="13" step="0.1" placeholder="Ex.: 11.5"
+                                    class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-300 mb-1">Gramática (0–5)</label>
+                                <input type="number" id="participant-score-grammar" min="0" max="5" step="0.1" placeholder="Ex.: 4.2"
+                                    class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-300 mb-1">Estrutura (0–2)</label>
+                                <input type="number" id="participant-score-structure" min="0" max="2" step="0.1" placeholder="Ex.: 1.8"
+                                    class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white">
+                            </div>
+                        </div>
+                        <button type="button" onclick="submitParticipantScore()" class="w-full sm:w-auto px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-bold text-slate-950">
+                            Enviar Nota (0–20)
+                        </button>
+                        <div id="participant-live-averages-box" class="text-xs text-slate-300 space-y-0.5 pt-2 border-t border-slate-800">
+                            <p id="participant-averages-lock-note" class="text-amber-300 font-medium">
+                                Médias da LIVE ocultas: aguardando autorização do administrador para não influenciar os participantes.
+                            </p>
+                            <div id="participant-averages-values" class="hidden space-y-0.5">
+                                <p>Médias da LIVE: Conteúdo <strong id="live-avg-content" class="text-indigo-300">--</strong>/13 • Gramática <strong id="live-avg-grammar" class="text-sky-300">--</strong>/5 • Estrutura <strong id="live-avg-structure" class="text-amber-300">--</strong>/2</p>
+                                <p>Nota Média (soma das médias): <strong id="live-average-score" class="text-emerald-300">--</strong>/20</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Histórico de Rodadas e Notas -->
+            <div id="participant-history-block" class="hidden p-6 rounded-2xl surface-sharp space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i data-lucide="history" class="w-4 h-4 text-sky-400"></i>
+                        Histórico de Rodadas e Notas
+                    </h3>
+                    <span id="history-auth-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40">
+                        Médias ocultas (aguardando ADM)
+                    </span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-700 text-slate-300 uppercase">
+                                <th class="py-2 pr-3">Rodada</th>
+                                <th class="py-2 pr-3">Data</th>
+                                <th class="py-2 pr-3">Tema</th>
+                                <th class="py-2 pr-3 text-center">Discursivas</th>
+                                <th class="py-2 pr-3 text-center">Conteúdo (13)</th>
+                                <th class="py-2 pr-3 text-center">Gramática (5)</th>
+                                <th class="py-2 pr-3 text-center">Estrutura (2)</th>
+                                <th class="py-2 text-center">Média (20)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body" class="divide-y divide-slate-800 text-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Feedback -->
+            <div id="participant-feedback-block" class="hidden p-6 rounded-2xl surface-sharp space-y-4">
+                <div>
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i data-lucide="message-square-plus" class="w-4 h-4 text-indigo-400"></i>Feedback, Opinião e Melhorias
+                    </h3>
+                    <p class="text-xs text-slate-300 mt-0.5">Mensagens aprovadas pelo ADM entram no carrossel da página inicial.</p>
+                </div>
+                <form onsubmit="handleSubmitFeedback(event)" class="space-y-3">
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <input type="text" id="feedback-author-input" placeholder="Seu nome ou 'Anônimo' (opcional)"
+                            class="px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                        <select id="feedback-category-input" class="px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                            <option value="Rodada / Dinâmica">Rodada / Dinâmica</option>
+                            <option value="Sistema / Site">Sistema / Site</option>
+                            <option value="Melhorias">Melhorias</option>
+                        </select>
+                    </div>
+                    <textarea id="feedback-message-input" rows="3" required placeholder="Escreva seu feedback, opinião ou sugestão..."
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"></textarea>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-bold text-white transition-all">
+                        Enviar Feedback para Moderação
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ======================= ABA 4: ROLETA ======================= -->
+        <section id="section-roulette" class="hidden fade-in space-y-6">
+            <div class="p-6 sm:p-8 rounded-2xl surface-sharp text-center">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                    <div class="text-left">
+                        <h2 class="text-xl font-extrabold text-white">Roleta da LIVE</h2>
+                        <p class="text-xs text-slate-300">Sorteio anônimo com abertura em tela cheia</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="roulette-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-200 border border-indigo-400/40">0 discursivas</span>
+                        <button type="button" onclick="lockAdminSession()" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 hover:bg-rose-500/20 text-slate-200 hover:text-rose-200 border border-slate-600">Trancar</button>
+                    </div>
+                </div>
+
+                <div class="relative w-64 h-64 sm:w-80 sm:h-80 mx-auto mb-6 flex items-center justify-center">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[24px] border-t-amber-400 drop-shadow-lg"></div>
+                    <canvas id="roulette-canvas" class="w-full h-full rounded-full shadow-2xl border-4 border-slate-700 bg-slate-950"></canvas>
+                </div>
+
+                <div id="winner-banner" class="hidden mb-5 p-4 rounded-xl bg-amber-500/15 border border-amber-400/50 inline-block">
+                    <p class="text-xs uppercase font-bold tracking-wider text-amber-300 mb-1">Discursiva Sorteada!</p>
+                    <p id="winner-code-text" class="text-2xl font-mono font-black text-white">DISC-0000</p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button type="button" id="btn-spin-roulette" onclick="spinRoulette()"
+                        class="px-8 py-3.5 rounded-xl font-extrabold text-slate-950 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 shadow-lg shadow-amber-500/25 flex items-center gap-2">
+                        <i data-lucide="dices" class="w-5 h-5"></i>GIRAR ROLETA
+                    </button>
+                    <button type="button" id="btn-open-viewer" onclick="openCurrentWinnerViewer()" disabled
+                        class="px-6 py-3.5 rounded-xl font-bold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 flex items-center gap-2">
+                        <i data-lucide="maximize-2" class="w-4 h-4"></i>Abrir em Tela Cheia
+                    </button>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-700/70 text-left">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">Discursivas na Rodada Atual</h3>
+                    <div id="roulette-codes-list" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= ABA 5: ADMIN / GESTÃO ======================= -->
+        <section id="section-admin" class="hidden fade-in space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-xl font-extrabold text-white">Admin / Gestão — Fluxo Sequencial</h2>
+                    <p class="text-xs text-slate-300">Conduza a rodada, cronograma de 5 discursivas, salvamento exclusivo de datas e autorização de médias</p>
+                </div>
+                <button type="button" onclick="lockAdminSession()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-rose-500/20 text-slate-200 hover:text-rose-200 border border-slate-600 flex items-center gap-1.5">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>Trancar
+                </button>
+            </div>
+
+            <div id="admin-action-feedback" class="hidden px-4 py-3 rounded-xl border text-xs font-semibold fade-in"></div>
+
+            <!-- PASSO 1 -->
+            <div class="p-5 rounded-2xl surface-sharp space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center">1</span>
+                    <h3 class="text-sm font-bold text-white">Configurar Rodada e Conexão com Google Drive</h3>
+                </div>
+                <div class="grid sm:grid-cols-3 gap-3">
+                    <input type="text" id="admin-round-id-input" placeholder="RODADA 01" class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-white">
+                    <input type="url" id="admin-webhook-input" placeholder="URL Webhook Google Apps Script (/exec)" class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="handleSaveDriveConfig()" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white">Salvar Rodada e Webhook</button>
+                    <button type="button" onclick="testDriveConnection()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-100">Testar / Criar Pasta no Drive</button>
+                </div>
+            </div>
+
+            <!-- PASSO 2 -->
+            <div class="p-5 rounded-2xl surface-sharp space-y-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center">2</span>
+                    <h3 class="text-sm font-bold text-white">Tema da Semana & Materiais da Pasta da Rodada</h3>
+                </div>
+                <div class="space-y-2.5">
+                    <input type="text" id="admin-theme-input" placeholder="Tema da semana..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                    <textarea id="admin-welcome-input" rows="2" placeholder="Mensagem de boas-vindas na aba Início..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"></textarea>
+                    <button type="button" onclick="handleSaveThemeAndWelcome()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">Salvar Tema e Mensagem</button>
+                </div>
+
+                <div class="pt-3 border-t border-slate-800 space-y-2">
+                    <label class="block text-xs font-semibold text-indigo-300">Questão Discursiva em PDF</label>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="file" id="admin-question-file-input" accept="application/pdf,image/*" class="flex-1 text-xs text-slate-300">
+                        <button type="button" id="btn-upload-question" onclick="handleUploadQuestionFile()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">Enviar Questão ao Drive</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="url" id="admin-question-url-input" placeholder="Link da Questão Discursiva" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">
+                        <button type="button" onclick="handleSaveQuestionUrl()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">Salvar Link</button>
+                    </div>
+                    <p id="admin-question-upload-status" class="text-[11px] text-slate-300">Exibido no Passo 1 da aba "Enviar discursiva".</p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-800 space-y-2">
+                    <label class="block text-xs font-semibold text-sky-300">Padrão de Resposta</label>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="file" id="admin-answer-key-file-input" accept="application/pdf,image/*" class="flex-1 text-xs text-slate-300">
+                        <button type="button" id="btn-upload-answer-key" onclick="handleUploadAnswerKeyFile()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">Enviar Padrão ao Drive</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="url" id="admin-answer-key-url-input" placeholder="Link do Padrão de Resposta" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">
+                        <button type="button" onclick="handleSaveAnswerKeyUrl()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">Salvar Link</button>
+                    </div>
+                    <p id="admin-answer-key-upload-status" class="text-[11px] text-slate-300">Disponibilizado na Área do participante durante a LIVE.</p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-800 space-y-2">
+                    <label for="admin-whatsapp-url-input" class="block text-xs font-semibold text-emerald-300 flex items-center gap-1.5">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                        Link do Grupo do WhatsApp (redireciona o convidado direto ao app)
+                    </label>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="url" id="admin-whatsapp-url-input" placeholder="https://chat.whatsapp.com/..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">
+                        <button type="button" onclick="handleSaveWhatsappUrl()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">Salvar Link WhatsApp</button>
+                    </div>
+                    <p class="text-[11px] text-slate-300">Esse link é o mesmo usado nos botões <strong>"Entrar no Grupo do WhatsApp"</strong> da página Início (topo e rodapé).</p>
+                </div>
+            </div>
+
+            <!-- PASSO 3 -->
+            <div class="p-5 rounded-2xl surface-sharp space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold flex items-center justify-center">4</span>
+                    <h3 class="text-sm font-bold text-white">Execução da LIVE, Liberação do Participante & Médias</h3>
+                </div>
+                <p class="text-[11px] text-slate-300">Avaliação em <strong>20 pontos</strong> (Conteúdo 13 • Gramática 5 • Estrutura 2). As notas médias ficam ocultas na Área do participante até você autorizar.</p>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="toggleLiveOpen()" id="btn-toggle-live" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-xs font-bold text-amber-200">Liberar Área da LIVE</button>
+                    <button type="button" onclick="toggleAveragesAuthorization()" id="btn-toggle-averages" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-xs font-bold text-emerald-200">Autorizar Exibição das Médias</button>
+                    <button type="button" onclick="switchTab('roulette')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white flex items-center gap-1.5">
+                        <i data-lucide="disc" class="w-3.5 h-3.5"></i>Ir para a Roleta
+                    </button>
+                </div>
+            </div>
+
+            <!-- PASSO 5 -->
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/40 space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-extrabold flex items-center justify-center">5</span>
+                    <h3 class="text-sm font-bold text-white">Encerrar Rodada & Excluir Arquivos no Drive</h3>
+                </div>
+                <p class="text-[11px] text-rose-100">
+                    Salva o histórico textual da rodada <span class="font-mono font-bold" id="admin-danger-folder">RODADA 01</span> e exclui os arquivos da pasta no Google Drive.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" id="btn-clear-drive-round" onclick="handleClearRoundDrive()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white">Arquivar Histórico & Excluir Arquivos no Drive</button>
+                    <button type="button" onclick="clearAllSubmissions()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-100">Limpar Apenas Lista Local</button>
+                    <button type="button" id="btn-reset-site-data" onclick="handleResetSiteData()" class="px-4 py-2 rounded-xl bg-rose-950 hover:bg-rose-900 border border-rose-500/50 text-xs font-bold text-rose-200">Resetar Dados de Teste do Site</button>
+                </div>
+                <p id="reset-site-confirm-hint" class="hidden text-[11px] text-amber-300 font-semibold">Clique novamente para confirmar o reset.</p>
+            </div>
+
+            <!-- PASSO 6 -->
+            <div class="p-5 rounded-2xl surface-sharp space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-slate-700 text-white text-xs font-extrabold flex items-center justify-center">6</span>
+                    <h3 class="text-sm font-bold text-white">Segurança — Senha do Administrador</h3>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="password" id="admin-new-password-input" placeholder="Nova senha (padrão: LIVE2025)" class="flex-1 px-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">
+                    <button type="button" onclick="handleSavePassword()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-xs font-bold text-slate-950">Salvar Nova Senha</button>
+                </div>
+                <p id="admin-password-feedback" class="hidden text-xs font-semibold text-emerald-300"></p>
+            </div>
+
+            <!-- PASSO 7 -->
+            <div class="p-5 rounded-2xl surface-sharp space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">7</span>
+                        <h3 class="text-sm font-bold text-white">Moderação de Feedbacks & Depoimentos</h3>
+                    </div>
+                    <span id="admin-feedback-count" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-200 border border-slate-600">0 pendentes</span>
+                </div>
+                <div id="admin-feedback-list" class="space-y-2.5"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================= MODAL POP-UP: NOTIFICAÇÕES POR E-MAIL ======================= -->
+    <div id="notify-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeNotifyModal()">
+        <div class="w-full max-w-lg rounded-2xl bg-slate-900 border border-emerald-500/40 p-6 shadow-2xl space-y-4 fade-in max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0">
+                        <i data-lucide="bell-ring" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-white">Notificações por E-mail</h3>
+                        <p class="text-xs text-slate-300">Receba alertas automáticos das rodadas e da LIVE.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeNotifyModal()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all" aria-label="Fechar">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleSubscribeNotifications(event)" class="space-y-4">
+                <div>
+                    <label for="notify-email-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Seu E-mail</label>
+                    <input type="email" id="notify-email-input" required placeholder="seu.email@exemplo.com"
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <div class="space-y-2">
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">O que você deseja ser avisado?</p>
+                    <div class="grid gap-2 text-xs sm:text-sm text-slate-200 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" id="pref-round-start" checked class="mt-0.5 accent-emerald-500">
+                            <span>Aviso de início de rodada prevista e tema proposto</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" id="pref-submission-open" checked class="mt-0.5 accent-emerald-500">
+                            <span>Prazo aberto para envio de discursiva</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" id="pref-deadline" checked class="mt-0.5 accent-emerald-500">
+                            <span>Prazo de encerramento de envio da discursiva</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" id="pref-live" checked class="mt-0.5 accent-emerald-500">
+                            <span>Aviso de início da LIVE ON LINE e correção</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" id="pref-round-end" checked class="mt-0.5 accent-emerald-500">
+                            <span>Aviso de encerramento de rodada</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" id="pref-next-round" checked class="mt-0.5 accent-emerald-500">
+                            <span>Aviso de próxima rodada prevista</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pt-2 border-t border-slate-800 grid sm:grid-cols-2 gap-3 text-xs">
+                    <div>
+                        <label for="pref-lead-value" class="block text-slate-300 font-semibold mb-1">Período de antecedência</label>
+                        <div class="flex gap-2">
+                            <input type="number" id="pref-lead-value" min="1" max="30" value="24"
+                                class="w-24 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                            <select id="pref-lead-unit" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                                <option value="horas" selected>hora(s) antes</option>
+                                <option value="dias">dia(s) antes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-end">
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Define quanto tempo antes do prazo ou da LIVE você deseja receber o alerta.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeNotifyModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-200 transition-all">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition-all">
+                        Salvar Inscrição
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================= MODAL DE SENHA ======================= -->
+    <div id="password-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-700 p-6 shadow-2xl space-y-4">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2"><i data-lucide="lock" class="w-5 h-5 text-amber-400"></i>Área Protegida</h3>
+            <p class="text-xs text-slate-300">Digite a senha de administrador para acessar a Roleta ou o painel Admin / Gestão.</p>
+            <input type="password" id="modal-password-input" placeholder="Senha" onkeydown="if(event.key==='Enter') verifyAdminPassword()"
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+            <div class="flex gap-2">
+                <button type="button" onclick="closePasswordModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-sm font-semibold text-slate-100">Cancelar</button>
+                <button type="button" onclick="verifyAdminPassword()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-sm font-bold text-white">Desbloquear</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================= VISUALIZADOR TELA CHEIA ======================= -->
+    <div id="viewer-modal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-900 border-b border-slate-700">
+            <span id="viewer-code-label" class="px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 font-mono font-bold text-amber-200 text-sm">DISC-0000</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="adjustZoom(-20)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-white">-</button>
+                <span id="viewer-zoom-label" class="px-2 text-xs font-mono text-slate-200">100%</span>
+                <button type="button" onclick="adjustZoom(20)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-white">+</button>
+                <button type="button" onclick="resetViewer()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-white">100%</button>
+                <button type="button" onclick="rotateViewer()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-white">Girar</button>
+                <button type="button" onclick="toggleFilter('contrast')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-slate-100">Contraste+</button>
+                <button type="button" onclick="toggleFilter('bright')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-slate-100">Brilho+</button>
+                <button type="button" onclick="toggleFilter('bw')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-slate-100">P&B</button>
+                <button type="button" onclick="closeViewer()" class="ml-2 px-3 py-1.5 rounded-lg bg-rose-600 text-xs font-bold text-white">Fechar</button>
+            </div>
+        </div>
+        <div class="flex-1 overflow-auto p-4 sm:p-8 flex items-start justify-center">
+            <img id="viewer-image" src="" alt="Discursiva" class="hidden rounded-lg shadow-2xl origin-top max-w-none" style="width:800px;max-width:100%;">
+            <iframe id="viewer-pdf" src="" title="PDF da Discursiva" class="hidden w-full max-w-5xl h-[78vh] rounded-xl border border-slate-700 bg-white"></iframe>
+            <div id="viewer-drive-fallback" class="hidden max-w-md w-full p-6 rounded-2xl bg-slate-900 border border-slate-700 text-center space-y-4 my-auto">
+                <p class="text-sm font-bold text-white">Arquivo hospedado no Google Drive</p>
+                <p id="viewer-drive-status" class="text-xs text-slate-300"></p>
+                <a id="viewer-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">Abrir Discursiva no Drive</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        const STORAGE_KEY = 'discursiva_anonima_v7';
+        const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzduBHIDaS3Ki5bZ0Rzo4cn7DkUHA-PHWIAza9yLgoY-vwPi_A8ZiCN6G1svYDvSIkWPA/exec';
+
+        const PROCESS_PHASES = [
+            'Rodada Iniciada',
+            'Questão Publicada',
+            'Prazo Envio Discursiva Aberto',
+            'Prazo Encerrado',
+            'LIVE em Execução',
+            'Sorteio Realizado',
+            'Correção em Andamento / Concluída',
+            'Notas Recebidas',
+            'LIVE Finalizada',
+            'Rodada Atual Finalizada',
+            'Próxima Rodada Prevista'
+        ];
+
+        function defaultUpcomingSchedule() {
+            return [
+                { theme: 'A definir pelo administrador', date: 'A confirmar' },
+                { theme: 'A definir pelo administrador', date: 'A confirmar' },
+                { theme: 'A definir pelo administrador', date: 'A confirmar' },
+                { theme: 'A definir pelo administrador', date: 'A confirmar' },
+                { theme: 'A definir pelo administrador', date: 'A confirmar' }
+            ];
+        }
+
+        const state = {
+            theme: 'ANPD — Desafios da educação pública brasileira na era digital.',
+            welcomeMessage: 'Envie sua discursiva sem se identificar, receba um código secreto e acompanhe o sorteio e a correção conjunta ao vivo na LIVE.',
+            adminPassword: 'LIVE2025',
+            deadline: '',
+            liveDateTime: '',
+            nextRoundPeriod: 'A confirmar',
+            upcomingSchedule: defaultUpcomingSchedule(),
+            currentPhaseIndex: 0,
+            manualPhaseOverride: false,
+            liveWasOpened: false,
+            roundId: 'RODADA 01',
+            roundStatus: 'open',
+            isLiveOpen: false,
+            averagesAuthorized: false,
+            driveWebhookUrl: DEFAULT_WEBHOOK_URL,
+            questionUrl: '',
+            answerKeyUrl: '',
+            whatsappGroupUrl: '',
+            submissions: [],
+            drawnCodes: [],
+            sentByRound: {},
+            scores: [],
+            history: [],
+            feedbacks: [],
+            notifications: [],
+            updatedAt: 0,
+            isUnlocked: false,
+            participantAuthorized: false,
+            pendingTab: null,
+            isDeadlineExpired: false,
+            isSpinning: false,
+            currentRotation: 0,
+            currentWinner: null,
+            selectedImageData: null,
+            selectedMimeType: null,
+            viewerZoom: 100,
+            viewerRotation: 0,
+            filters: { contrast: false, bright: false, bw: false }
+        };
+
+        const DEFAULT_TESTIMONIALS = [
+            { text: '"Participar anonimamente tirou todo o meu medo de errar. A correção coletiva ao vivo é um divisor de águas!"', author: 'Participante Anônimo', round: 'RODADA 01' },
+            { text: '"Ver os critérios de avaliação na prática e comparar com o padrão de resposta me fez subir mais de 2 pontos."', author: 'Concurseiro(a) Focado(a)', round: 'Dinâmica Gratuita' },
+            { text: '"Ambiente acolhedor, sem exposição e 100% gratuito. Recomendo para quem quer treinar discursiva toda semana."', author: 'Participante da LIVE', round: 'Comunidade' }
+        ];
+        let testimonialIndex = 0;
+        let testimonialTimer = null;
+        let countdownInterval = null;
+
+        const DAILY_CONCURSO_QUOTES = [
+            { text: 'A constância nos dias comuns é o que separa quem tenta de quem assume o cargo.', tag: 'Concursos • Constância' },
+            { text: 'Cada discursiva corrigida hoje é um ponto a menos de distância da sua nomeação.', tag: 'Esforço • Discursivas' },
+            { text: 'Resiliência não é não cansar; é revisar o erro, ajustar a rota e voltar à mesa.', tag: 'Resiliência • Trajetória' },
+            { text: 'O edital passa, a ansiedade passa, mas o empenho acumulado fica na prova.', tag: 'Empenho • Estudos' },
+            { text: 'Não precisa vencer o dia inteiro de uma vez: cumpra o bloco atual com foco total.', tag: 'Motivação • Disciplina' },
+            { text: 'A sua trajetória silenciosa de hoje será o orgulho da sua posse amanhã.', tag: 'Trajetória • Concursos' },
+            { text: 'Erros no treino são baratos; o que custa caro é desistir antes da consolidação.', tag: 'Estudos • Evolução' }
+        ];
+
+        // ==================== MODAL DE NOTIFICAÇÕES ====================
+        function openNotifyModal() {
+            const modal = document.getElementById('notify-modal');
+            if (modal) modal.classList.remove('hidden');
+            refreshIcons();
+        }
+        function closeNotifyModal() {
+            const modal = document.getElementById('notify-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        async function handleSubscribeNotifications(e) {
+            e.preventDefault();
+            const email = document.getElementById('notify-email-input').value.trim();
+            if (!email) return;
+            const preferences = {
+                roundStartAndTheme: Boolean(document.getElementById('pref-round-start')?.checked),
+                submissionOpen: Boolean(document.getElementById('pref-submission-open')?.checked),
+                submissionDeadline: Boolean(document.getElementById('pref-deadline')?.checked),
+                liveStartAndCorrection: Boolean(document.getElementById('pref-live')?.checked),
+                roundEnd: Boolean(document.getElementById('pref-round-end')?.checked),
+                nextRoundForecast: Boolean(document.getElementById('pref-next-round')?.checked),
+                leadValue: parseInt(document.getElementById('pref-lead-value')?.value || '24', 10) || 24,
+                leadUnit: document.getElementById('pref-lead-unit')?.value || 'horas'
+            };
+            state.notifications.push({ email, preferences, createdAt: new Date().toISOString() });
+            document.getElementById('notify-email-input').value = '';
+            saveState();
+            closeNotifyModal();
+            showToast(`Alertas salvos para ${email}!`, 'success');
+        }
+
+        // ==================== HELPERS & LINHA DO PROCESSO ====================
+        function normalizeUpcomingSchedule(arr) {
+            const base = defaultUpcomingSchedule();
+            if (!Array.isArray(arr)) return base;
+            return base.map((item, i) => {
+                const src = arr[i] || {};
+                return {
+                    theme: String(src.theme || item.theme).trim() || item.theme,
+                    date: String(src.date || item.date).trim() || item.date
+                };
+            });
+        }
+
+        function captureDateInputsFromDOM() {
+            const dEl = document.getElementById('admin-deadline-input');
+            const lEl = document.getElementById('admin-live-datetime-input');
+            const nEl = document.getElementById('admin-next-round-input');
+            if (dEl && dEl.value) state.deadline = dEl.value;
+            if (lEl && lEl.value) state.liveDateTime = lEl.value;
+            if (nEl && nEl.value.trim()) state.nextRoundPeriod = nEl.value.trim();
+        }
+
+        function isDeadlinePassed() {
+            if (!state.deadline) return false;
+            const t = new Date(state.deadline).getTime();
+            return !isNaN(t) && Date.now() >= t;
+        }
+
+        function isLiveStarted() {
+            if (state.isLiveOpen) return true;
+            if (!state.liveDateTime) return false;
+            const t = new Date(state.liveDateTime).getTime();
+            return !isNaN(t) && Date.now() >= t;
+        }
+
+        function computeAutoPhaseIndex() {
+            const hasQuestion = Boolean(String(state.questionUrl || '').trim());
+            const deadlinePassed = isDeadlinePassed();
+            const liveRunning = isLiveStarted();
+            const hasDraw = (Array.isArray(state.drawnCodes) && state.drawnCodes.length > 0) || Boolean(state.currentWinner);
+            const hasScores = Array.isArray(state.scores) && state.scores.length > 0;
+            const notesReleased = Boolean(state.averagesAuthorized);
+            const hasNextForecast = Boolean(String(state.nextRoundPeriod || '').trim()) &&
+                String(state.nextRoundPeriod || '').trim().toLowerCase() !== 'a confirmar';
+
+            if (state.roundStatus === 'closed') {
+                if (hasNextForecast && state.history.length > 0) return 10;
+                return 9;
+            }
+            if (state.liveWasOpened && !state.isLiveOpen && (hasDraw || hasScores || notesReleased)) return 8;
+            if (liveRunning) {
+                if (hasScores && notesReleased) return 7;
+                if (hasScores) return 6;
+                if (hasDraw) return 5;
+                return 4;
+            }
+            if (deadlinePassed) return 3;
+            if (hasQuestion && state.deadline) return 2;
+            if (hasQuestion) return 1;
+            return 0;
+        }
+
+        function getEffectivePhaseIndex() {
+            if (state.manualPhaseOverride) {
+                return Math.max(0, Math.min(PROCESS_PHASES.length - 1, Number(state.currentPhaseIndex) || 0));
+            }
+            const idx = computeAutoPhaseIndex();
+            state.currentPhaseIndex = idx;
+            return idx;
+        }
+
+        function getPhaseDisplayLabel(idx) {
+            if (idx === 10) {
+                const next = String(state.nextRoundPeriod || '').trim();
+                return next && next.toLowerCase() !== 'a confirmar'
+                    ? `Próxima Rodada Prevista (${next})`
+                    : 'Próxima Rodada Prevista...';
+            }
+            return PROCESS_PHASES[idx] || PROCESS_PHASES[0];
+        }
+
+        function renderUpcomingSchedule() {
+            const tbody = document.getElementById('home-schedule-5-body');
+            if (!tbody) return;
+            const list = normalizeUpcomingSchedule(state.upcomingSchedule);
+            tbody.innerHTML = list.map((item, idx) => `
+                <tr class="hover:bg-slate-900/80 transition-colors">
+                    <td class="py-2.5 px-3 font-mono font-bold text-indigo-300">#${idx + 1}</td>
+                    <td class="py-2.5 px-3 font-semibold text-white">${item.theme}</td>
+                    <td class="py-2.5 px-3 font-mono font-semibold text-amber-300">${item.date}</td>
+                </tr>
+            `).join('');
+
+            const editor = document.getElementById('admin-upcoming-schedule-rows');
+            if (editor) {
+                const activeEl = document.activeElement;
+                if (activeEl && activeEl.id && activeEl.id.startsWith('sched-')) return;
+                editor.innerHTML = list.map((item, idx) => `
+                    <div class="grid sm:grid-cols-12 gap-2 items-center">
+                        <span class="sm:col-span-1 text-xs font-mono font-bold text-indigo-300">#${idx + 1}</span>
+                        <input type="text" id="sched-theme-${idx}" value="${item.theme.replace(/"/g, '&quot;')}" placeholder="Tema da discursiva ${idx + 1}"
+                            class="sm:col-span-7 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                        <input type="text" id="sched-date-${idx}" value="${item.date.replace(/"/g, '&quot;')}" placeholder="Data prevista (ex.: 10/01/2027)"
+                            class="sm:col-span-4 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderProcessTimeline() {
+            const track = document.getElementById('process-timeline-track');
+            const badge = document.getElementById('process-current-phase-badge');
+            const caption = document.getElementById('process-mode-caption');
+            if (!track) return;
+
+            const activeIdx = getEffectivePhaseIndex();
+            const activeLabel = getPhaseDisplayLabel(activeIdx);
+
+            if (caption) {
+                caption.textContent = state.manualPhaseOverride
+                    ? 'Modo manual forçado pelo ADM (retorna ao automático ao salvar datas/ações)'
+                    : 'Automática por datas, publicação, sorteio, notas e status da rodada';
+            }
+
+            if (badge) {
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span> Fase atual: ${activeLabel}`;
+            }
+
+            track.innerHTML = PROCESS_PHASES.map((baseLabel, idx) => {
+                const isDone = idx < activeIdx;
+                const isCurrent = idx === activeIdx;
+                const label = idx === 10 ? getPhaseDisplayLabel(idx) : baseLabel;
+                const cardClasses = isDone
+                    ? 'bg-emerald-950/45 border-emerald-400/50 text-emerald-100'
+                    : isCurrent
+                        ? 'bg-amber-500/15 border-amber-300 text-amber-100 ring-2 ring-amber-300/35'
+                        : 'bg-slate-950/75 border-slate-700/80 text-slate-300';
+                const numClasses = isDone
+                    ? 'bg-emerald-400 text-slate-950'
+                    : isCurrent
+                        ? 'bg-amber-300 text-slate-950'
+                        : 'bg-slate-800 text-slate-200 border border-slate-600';
+                const statusLabel = isDone ? 'Concluída' : isCurrent ? 'Atual' : 'Aguardando';
+                const statusColor = isDone ? 'text-emerald-300' : isCurrent ? 'text-amber-300' : 'text-slate-400';
+                return `
+                    <div class="p-3 rounded-xl border ${cardClasses} flex flex-col justify-between gap-2 min-h-[96px]">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="w-6 h-6 rounded-full text-[11px] font-black flex items-center justify-center shrink-0 ${numClasses}">${isDone ? '✓' : idx + 1}</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider ${statusColor}">${statusLabel}</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs font-bold leading-snug text-white">${label}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getDailyQuoteIndex() {
+            const now = new Date();
+            const key = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            let hash = 0;
+            for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+            return hash % DAILY_CONCURSO_QUOTES.length;
+        }
+
+        function loadDailyMotivationQuote() {
+            const now = new Date();
+            document.getElementById('daily-quote-date').textContent = now.toLocaleDateString('pt-BR');
+            const q = DAILY_CONCURSO_QUOTES[getDailyQuoteIndex()];
+            document.getElementById('daily-quote-text').textContent = `"${q.text}"`;
+            document.getElementById('daily-quote-tag').textContent = q.tag;
+        }
+
+        // ==================== PERSISTÊNCIA & SYNC ====================
+        let remoteSyncTimer = null;
+        let lastLocalSaveAt = 0;
+
+        function buildCompactSharedState() {
+            return {
+                theme: state.theme,
+                welcomeMessage: state.welcomeMessage,
+                deadline: state.deadline,
+                liveDateTime: state.liveDateTime,
+                nextRoundPeriod: state.nextRoundPeriod,
+                upcomingSchedule: normalizeUpcomingSchedule(state.upcomingSchedule),
+                currentPhaseIndex: state.currentPhaseIndex,
+                manualPhaseOverride: Boolean(state.manualPhaseOverride),
+                liveWasOpened: Boolean(state.liveWasOpened),
+                roundId: state.roundId,
+                roundStatus: state.roundStatus,
+                isLiveOpen: state.isLiveOpen,
+                averagesAuthorized: state.averagesAuthorized,
+                questionUrl: state.questionUrl,
+                answerKeyUrl: state.answerKeyUrl,
+                whatsappGroupUrl: state.whatsappGroupUrl,
+                submissions: (state.submissions || []).map(s => ({
+                    code: s.code, mimeType: s.mimeType, fileId: s.fileId, fileUrl: s.fileUrl, downloadUrl: s.downloadUrl, createdAt: s.createdAt
+                })),
+                drawnCodes: Array.from(new Set(state.drawnCodes || [])),
+                scores: state.scores,
+                history: state.history,
+                feedbacks: state.feedbacks,
+                notifications: state.notifications,
+                currentWinner: state.currentWinner ? {
+                    code: state.currentWinner.code, mimeType: state.currentWinner.mimeType, fileId: state.currentWinner.fileId,
+                    fileUrl: state.currentWinner.fileUrl, downloadUrl: state.currentWinner.downloadUrl, createdAt: state.currentWinner.createdAt
+                } : null,
+                updatedAt: Number(state.updatedAt || Date.now())
+            };
+        }
+
+        function getActiveWebhookUrl() {
+            return String(state.driveWebhookUrl || DEFAULT_WEBHOOK_URL || '').trim();
+        }
+
+        function pushStateToDriveDebounced() {
+            const url = getActiveWebhookUrl();
+            if (!url) return;
+            if (remoteSyncTimer) clearTimeout(remoteSyncTimer);
+            remoteSyncTimer = setTimeout(() => { pushStateToDriveNow(); }, 600);
+        }
+
+        function applyRemoteState(remote) {
+            if (!remote || typeof remote !== 'object') return;
+            if (lastLocalSaveAt && (Date.now() - lastLocalSaveAt) < 4000) return;
+
+            const localUpdated = Number(state.updatedAt || 0);
+            const remoteUpdated = Number(remote.updatedAt || 0);
+            const keepLocalDates = localUpdated > remoteUpdated;
+
+            const prevDeadline = state.deadline;
+            const prevLive = state.liveDateTime;
+            const prevNext = state.nextRoundPeriod;
+            const prevPhase = state.currentPhaseIndex;
+
+            const localWebhook = getActiveWebhookUrl();
+            const localPassword = state.adminPassword;
+            const localSentByRound = state.sentByRound || {};
+            const localIsUnlocked = state.isUnlocked;
+            const localSubmissions = Array.isArray(state.submissions) ? state.submissions : [];
+            const localDrawnCodes = Array.isArray(state.drawnCodes) ? state.drawnCodes : [];
+
+            Object.assign(state, remote);
+
+            if (keepLocalDates) {
+                state.deadline = prevDeadline;
+                state.liveDateTime = prevLive;
+                state.nextRoundPeriod = prevNext;
+                state.currentPhaseIndex = prevPhase;
+                state.updatedAt = localUpdated;
+            } else {
+                if (!remote.deadline && prevDeadline) state.deadline = prevDeadline;
+                if (!remote.liveDateTime && prevLive) state.liveDateTime = prevLive;
+            }
+
+            const mergedMap = new Map();
+            for (const s of remote.submissions || []) if (s && s.code) mergedMap.set(s.code, { ...s });
+            for (const s of localSubmissions) {
+                if (!s || !s.code) continue;
+                const ex = mergedMap.get(s.code) || {};
+                mergedMap.set(s.code, { ...ex, ...s, imageData: s.imageData || ex.imageData || null });
+            }
+            state.submissions = Array.from(mergedMap.values());
+            state.drawnCodes = Array.from(new Set([...(remote.drawnCodes || []), ...localDrawnCodes]));
+            state.upcomingSchedule = normalizeUpcomingSchedule(state.upcomingSchedule);
+            state.averagesAuthorized = Boolean(state.averagesAuthorized);
+            state.manualPhaseOverride = Boolean(remote.manualPhaseOverride);
+            state.liveWasOpened = Boolean(remote.liveWasOpened || state.isLiveOpen);
+            state.driveWebhookUrl = localWebhook;
+            state.adminPassword = localPassword;
+            state.sentByRound = localSentByRound;
+            state.isUnlocked = localIsUnlocked;
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    ...buildCompactSharedState(),
+                    adminPassword: state.adminPassword,
+                    driveWebhookUrl: state.driveWebhookUrl,
+                    sentByRound: state.sentByRound
+                }));
+            } catch (e) {}
+
+            syncUI();
+            drawRoulette(state.currentRotation || 0);
+        }
+
+        async function loadStateFromDrive() {
+            const url = getActiveWebhookUrl();
+            if (!url) return { ok: false };
+            try {
+                const sep = url.indexOf('?') >= 0 ? '&' : '?';
+                const res = await fetch(`${url}${sep}action=get_site_state&_t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
+                const data = await res.json();
+                if (data && data.ok && data.state) {
+                    applyRemoteState(data.state);
+                    return { ok: true };
+                }
+                return { ok: false };
+            } catch (e) {
+                return { ok: false };
+            }
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (saved && typeof saved === 'object') {
+                    Object.assign(state, saved);
+                    state.upcomingSchedule = normalizeUpcomingSchedule(state.upcomingSchedule);
+                    state.drawnCodes = Array.isArray(state.drawnCodes) ? state.drawnCodes : [];
+                    state.averagesAuthorized = Boolean(state.averagesAuthorized);
+                    state.manualPhaseOverride = Boolean(state.manualPhaseOverride);
+                    state.liveWasOpened = Boolean(state.liveWasOpened || state.isLiveOpen);
+                    state.isUnlocked = false;
+                    state.participantAuthorized = false;
+                    state.isSpinning = false;
+                }
+            } catch (e) {}
+        }
+
+        function saveState() {
+            state.updatedAt = Date.now();
+            lastLocalSaveAt = state.updatedAt;
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    ...buildCompactSharedState(),
+                    adminPassword: state.adminPassword,
+                    driveWebhookUrl: state.driveWebhookUrl,
+                    sentByRound: state.sentByRound
+                }));
+            } catch (e) {}
+            pushStateToDriveDebounced();
+        }
+
+        async function pushStateToDriveNow() {
+            if (remoteSyncTimer) { clearTimeout(remoteSyncTimer); remoteSyncTimer = null; }
+            const url = getActiveWebhookUrl();
+            if (!url) return { ok: false, error: 'Webhook não configurado.' };
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'save_site_state', state: buildCompactSharedState() })
+                });
+                const data = await res.json();
+                return data && data.ok ? { ok: true } : { ok: false, error: (data && data.error) || 'Resposta inválida.' };
+            } catch (err) {
+                return { ok: false, error: err && err.message ? err.message : 'Falha de rede.' };
+            }
+        }
+
+        // ==================== DEPOIMENTOS & MODERAÇÃO ====================
+        function getActiveTestimonials() {
+            const approved = (state.feedbacks || []).filter(f => f.status === 'approved').map(f => ({
+                text: `"${f.message}"`, author: f.author || 'Participante', round: `${f.category} • ${f.roundId || state.roundId}`
+            }));
+            return approved.length ? approved : DEFAULT_TESTIMONIALS;
+        }
+
+        function renderTestimonial() {
+            const list = getActiveTestimonials();
+            if (testimonialIndex >= list.length) testimonialIndex = 0;
+            const t = list[testimonialIndex];
+            document.getElementById('testimonial-text').textContent = t.text;
+            document.getElementById('testimonial-author').textContent = `— ${t.author} • ${t.round}`;
+            document.getElementById('testimonial-dots').innerHTML = list.map((_, i) => `
+                <button type="button" onclick="goToTestimonial(${i})" class="w-2 h-2 rounded-full ${i === testimonialIndex ? 'bg-emerald-400 w-5' : 'bg-slate-600'}"></button>
+            `).join('');
+        }
+        function nextTestimonial() { testimonialIndex = (testimonialIndex + 1) % getActiveTestimonials().length; renderTestimonial(); }
+        function prevTestimonial() { const l = getActiveTestimonials(); testimonialIndex = (testimonialIndex - 1 + l.length) % l.length; renderTestimonial(); }
+        function goToTestimonial(i) { testimonialIndex = i; renderTestimonial(); }
+        function startTestimonialCarousel() { renderTestimonial(); if (testimonialTimer) clearInterval(testimonialTimer); testimonialTimer = setInterval(nextTestimonial, 6000); }
+
+        function handleSubmitFeedback(e) {
+            e.preventDefault();
+            const msg = document.getElementById('feedback-message-input').value.trim();
+            if (!msg) return;
+            state.feedbacks.unshift({
+                id: 'FB-' + Date.now(),
+                author: document.getElementById('feedback-author-input').value.trim() || 'Participante Anônimo',
+                category: document.getElementById('feedback-category-input').value,
+                message: msg,
+                roundId: state.roundId,
+                status: 'pending',
+                createdAt: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+            });
+            document.getElementById('feedback-message-input').value = '';
+            saveState();
+            renderAdminFeedbackModeration();
+            showToast('Feedback enviado para moderação do ADM!', 'success');
+        }
+
+        function setFeedbackStatus(id, status) {
+            const item = (state.feedbacks || []).find(f => f.id === id);
+            if (!item) return;
+            item.status = status;
+            saveState();
+            renderAdminFeedbackModeration();
+            renderTestimonial();
+        }
+        function deleteFeedback(id) {
+            state.feedbacks = (state.feedbacks || []).filter(f => f.id !== id);
+            saveState();
+            renderAdminFeedbackModeration();
+            renderTestimonial();
+        }
+
+        function renderAdminFeedbackModeration() {
+            const listEl = document.getElementById('admin-feedback-list');
+            const countEl = document.getElementById('admin-feedback-count');
+            const fbs = state.feedbacks || [];
+            countEl.textContent = `${fbs.filter(f => f.status === 'pending').length} pendente(s)`;
+            if (!fbs.length) { listEl.innerHTML = '<p class="text-xs text-slate-400">Nenhum feedback enviado.</p>'; return; }
+            listEl.innerHTML = fbs.map(f => `
+                <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="font-bold text-white">${f.author} <span class="text-slate-400 font-normal">• ${f.roundId}</span></span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-200">${f.status}</span>
+                    </div>
+                    <p class="text-xs text-slate-200">"${f.message}"</p>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="setFeedbackStatus('${f.id}','approved')" class="px-3 py-1 rounded-lg bg-emerald-600 text-[11px] font-bold text-white">Autorizar</button>
+                        <button type="button" onclick="setFeedbackStatus('${f.id}','rejected')" class="px-3 py-1 rounded-lg bg-amber-500/20 text-[11px] font-bold text-amber-300">Rejeitar</button>
+                        <button type="button" onclick="deleteFeedback('${f.id}')" class="px-3 py-1 rounded-lg bg-rose-600/20 text-[11px] font-semibold text-rose-300">Excluir</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== UI & TOAST ====================
+        function refreshIcons() { try { if (window.lucide) lucide.createIcons(); } catch (e) {} }
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toast-container');
+            const map = { success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200', error: 'bg-rose-950/95 border-rose-500/50 text-rose-200', info: 'bg-slate-900/95 border-indigo-500/50 text-slate-100' };
+            const el = document.createElement('div');
+            el.className = `px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-xl fade-in ${map[type] || map.info}`;
+            el.textContent = msg;
+            c.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 260); }, 3400);
+        }
+        function setAdminFeedback(msg, type = 'info', targetId = 'admin-action-feedback') {
+            const el = document.getElementById(targetId);
+            const map = { success: 'bg-emerald-950/70 border-emerald-500/40 text-emerald-200', error: 'bg-rose-950/70 border-rose-500/40 text-rose-200', info: 'bg-indigo-950/70 border-indigo-500/40 text-indigo-200' };
+            el.className = `px-4 py-3 rounded-xl border text-xs font-semibold fade-in ${map[type] || map.info}`;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        // ==================== AÇÕES ADMIN ====================
+        async function handleSaveDriveConfig() {
+            captureDateInputsFromDOM();
+            state.roundId = document.getElementById('admin-round-id-input').value.trim() || 'RODADA 01';
+            state.driveWebhookUrl = document.getElementById('admin-webhook-input').value.trim();
+            saveState(); syncUI();
+            const r = await pushStateToDriveNow();
+            setAdminFeedback(r.ok ? 'Rodada e SITE_STATE.json salvos no Drive (datas preservadas)!' : 'Salvo localmente. Aviso Drive: ' + r.error, r.ok ? 'success' : 'info');
+        }
+        async function testDriveConnection() {
+            if (!state.driveWebhookUrl) return showToast('Configure o Webhook primeiro.', 'error');
+            try {
+                const res = await fetch(state.driveWebhookUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'ensure_folder', roundFolder: state.roundId }) });
+                const data = await res.json();
+                setAdminFeedback(data && data.ok ? `Pasta "${state.roundId}" pronta no Drive.` : 'Erro no Drive.', data && data.ok ? 'success' : 'error');
+            } catch (e) { setAdminFeedback('Falha de rede no Webhook.', 'error'); }
+        }
+        async function handleSaveThemeAndWelcome() {
+            captureDateInputsFromDOM();
+            state.theme = document.getElementById('admin-theme-input').value.trim() || state.theme;
+            state.welcomeMessage = document.getElementById('admin-welcome-input').value.trim() || state.welcomeMessage;
+            saveState(); syncUI(); await pushStateToDriveNow();
+            showToast('Tema e mensagem salvos!', 'success');
+        }
+        function handleSaveQuestionUrl() {
+            state.questionUrl = document.getElementById('admin-question-url-input').value.trim();
+            state.manualPhaseOverride = false;
+            saveState(); syncUI(); showToast('Link salvo! Linha do processo atualizada.', 'success');
+        }
+        function handleSaveAnswerKeyUrl() { state.answerKeyUrl = document.getElementById('admin-answer-key-url-input').value.trim(); saveState(); syncUI(); showToast('Link salvo!', 'success'); }
+        async function handleSaveWhatsappUrl() {
+            let url = document.getElementById('admin-whatsapp-url-input').value.trim();
+            if (url && !/^https?:\/\//i.test(url)) {
+                url = 'https://' + url;
+            }
+            state.whatsappGroupUrl = url;
+            saveState();
+            syncUI();
+            await pushStateToDriveNow();
+            const msg = url
+                ? 'Link do grupo do WhatsApp salvo e ativo nos botões da página Início!'
+                : 'Link do grupo do WhatsApp removido.';
+            showToast(msg, 'success');
+            setAdminFeedback(msg, 'success');
+        }
+
+        async function toggleRoundStatus() {
+            captureDateInputsFromDOM();
+            const wasClosed = state.roundStatus === 'closed';
+            state.roundStatus = wasClosed ? 'open' : 'closed';
+            if (wasClosed) {
+                state.liveWasOpened = false;
+                state.isLiveOpen = false;
+                state.averagesAuthorized = false;
+                if (state.sentByRound) delete state.sentByRound[state.roundId];
+            }
+            state.manualPhaseOverride = false;
+            saveState(); syncUI(); await pushStateToDriveNow();
+            showToast(wasClosed ? 'Rodada reaberta (Fase: Rodada Iniciada)!' : 'Rodada encerrada!', 'success');
+        }
+
+        function round1(v) { return Math.round(Number(v) * 10) / 10; }
+
+        function computeScoreSummary(scoresArr) {
+            const list = (Array.isArray(scoresArr) ? scoresArr : []).filter(s => s && typeof s.content === 'number');
+            if (!list.length) return { avgContent: null, avgGrammar: null, avgStructure: null, avgTotal: null };
+            const n = list.length;
+            const avgContent = round1(list.reduce((a, b) => a + b.content, 0) / n);
+            const avgGrammar = round1(list.reduce((a, b) => a + b.grammar, 0) / n);
+            const avgStructure = round1(list.reduce((a, b) => a + b.structure, 0) / n);
+            const avgTotal = round1(avgContent + avgGrammar + avgStructure);
+            return { avgContent, avgGrammar, avgStructure, avgTotal };
+        }
+
+        function archiveCurrentRoundToHistory() {
+            const summary = computeScoreSummary(state.scores);
+            const dateStr = state.liveDateTime ? formatDateTime(state.liveDateTime) : new Date().toLocaleDateString('pt-BR');
+            const drawnInRound = Array.from(new Set(state.drawnCodes || [])).length;
+            const rec = {
+                roundId: state.roundId,
+                date: dateStr,
+                theme: state.theme,
+                count: state.submissions.length,
+                drawnCount: drawnInRound,
+                avgContent: summary.avgContent,
+                avgGrammar: summary.avgGrammar,
+                avgStructure: summary.avgStructure,
+                avgScore: summary.avgTotal
+            };
+            const idx = state.history.findIndex(h => h.roundId === state.roundId);
+            if (idx >= 0) state.history[idx] = rec; else state.history.unshift(rec);
+        }
+
+        async function handleClearRoundDrive() {
+            archiveCurrentRoundToHistory();
+            if (state.driveWebhookUrl) {
+                try {
+                    await fetch(state.driveWebhookUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'clear_round', roundFolder: state.roundId, fileIds: state.submissions.map(s => s.fileId).filter(Boolean) }) });
+                } catch (e) {}
+            }
+            state.submissions = []; state.drawnCodes = []; state.scores = []; state.currentWinner = null;
+            state.questionUrl = ''; state.answerKeyUrl = '';
+            state.roundStatus = 'closed'; state.isLiveOpen = false; state.liveWasOpened = false;
+            state.averagesAuthorized = false; state.participantAuthorized = false; state.manualPhaseOverride = false;
+            saveState(); syncUI(); drawRoulette();
+            showToast('Histórico salvo e rodada encerrada.', 'success');
+        }
+
+        function clearAllSubmissions() { state.submissions = []; state.drawnCodes = []; state.currentWinner = null; saveState(); syncUI(); drawRoulette(); }
+
+        let resetConfirmArmed = false;
+        function handleResetSiteData() {
+            const btn = document.getElementById('btn-reset-site-data');
+            const hint = document.getElementById('reset-site-confirm-hint');
+            if (!resetConfirmArmed) {
+                resetConfirmArmed = true; btn.textContent = 'Confirmar Reset'; hint.classList.remove('hidden');
+                setTimeout(() => { resetConfirmArmed = false; btn.textContent = 'Resetar Dados de Teste do Site'; hint.classList.add('hidden'); }, 6000);
+                return;
+            }
+            resetConfirmArmed = false; btn.textContent = 'Resetar Dados de Teste do Site'; hint.classList.add('hidden');
+            state.submissions = []; state.drawnCodes = []; state.scores = []; state.history = []; state.feedbacks = []; state.notifications = [];
+            state.currentWinner = null; state.averagesAuthorized = false; state.isLiveOpen = false; state.liveWasOpened = false;
+            state.participantAuthorized = false; state.manualPhaseOverride = false;
+            state.upcomingSchedule = defaultUpcomingSchedule();
+            saveState(); syncUI(); drawRoulette(0);
+            showToast('Dados resetados!', 'success');
+        }
+
+        function handleSavePassword() {
+            const p = document.getElementById('admin-new-password-input').value.trim();
+            if (p.length < 4) return showToast('Mínimo 4 caracteres.', 'error');
+            state.adminPassword = p; document.getElementById('admin-new-password-input').value = ''; saveState();
+            showToast('Nova senha salva!', 'success');
+        }
+
+        // ==================== NAVEGAÇÃO & ACESSO ====================
+        function switchTab(tab) {
+            if ((tab === 'roulette' || tab === 'admin') && !state.isUnlocked) {
+                state.pendingTab = tab;
+                document.getElementById('modal-password-input').value = '';
+                document.getElementById('password-modal').classList.remove('hidden');
+                return;
+            }
+            activateTab(tab);
+        }
+
+        function activateTab(tab) {
+            ['home', 'submit', 'participant', 'roulette', 'admin'].forEach(id => {
+                const sec = document.getElementById(`section-${id}`);
+                if (sec) sec.classList.toggle('hidden', id !== tab);
+                const btn = document.getElementById(`tab-btn-${id}`);
+                if (btn) {
+                    btn.className = id === tab
+                        ? 'px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+                        : 'px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-200 hover:text-white hover:bg-slate-800';
+                }
+            });
+            if (tab === 'roulette') drawRoulette();
+            if (tab === 'participant') syncParticipantAccessUI();
+            if (tab === 'admin') syncUI();
+            refreshIcons();
+        }
+
+        function closePasswordModal() { document.getElementById('password-modal').classList.add('hidden'); state.pendingTab = null; }
+        function verifyAdminPassword() {
+            if (document.getElementById('modal-password-input').value.trim() === state.adminPassword) {
+                state.isUnlocked = true; document.getElementById('password-modal').classList.add('hidden');
+                const t = state.pendingTab || 'admin'; state.pendingTab = null; activateTab(t);
+            } else showToast('Senha incorreta.', 'error');
+        }
+        function lockAdminSession() { state.isUnlocked = false; activateTab('home'); }
+
+        function syncParticipantAccessUI() {
+            const allowed = isLiveStarted();
+            const badge = document.getElementById('live-access-badge');
+            const lockNotice = document.getElementById('participant-lock-notice');
+            const lockMsg = document.getElementById('participant-lock-message');
+
+            if (allowed) {
+                badge.textContent = 'LIVE Liberada!';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+            } else {
+                badge.textContent = 'Aguardando início da LIVE / autorização do ADM';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40';
+            }
+
+            if (!allowed) {
+                state.participantAuthorized = false;
+                ['participant-unlocked-panel', 'participant-history-block', 'participant-feedback-block'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+                lockNotice.classList.remove('hidden');
+                const liveInfo = state.liveDateTime ? ` Prevista para ${formatDateTime(state.liveDateTime)}.` : '';
+                lockMsg.innerHTML = `Você <strong>não está autorizado</strong> antes do início da LIVE.${liveInfo} Aguarde o início da LIVE online ou a autorização do ADM.`;
+            } else if (state.participantAuthorized) {
+                lockNotice.classList.add('hidden');
+                ['participant-unlocked-panel', 'participant-history-block', 'participant-feedback-block'].forEach(id => document.getElementById(id)?.classList.remove('hidden'));
+            }
+        }
+
+        function formatDateTime(val) {
+            if (!val) return 'Não definido';
+            const d = new Date(val);
+            return isNaN(d.getTime()) ? val : d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+        }
+
+        function hasSentInCurrentRound() { return Boolean(state.sentByRound && state.sentByRound[state.roundId]); }
+
+        function updateSubmitLockUI() {
+            const alreadySent = hasSentInCurrentRound();
+            const blocked = state.roundStatus === 'closed' || state.isDeadlineExpired || isLiveStarted() || alreadySent;
+            const alertEl = document.getElementById('round-closed-alert');
+            const dropzone = document.getElementById('dropzone');
+            const fileInput = document.getElementById('essay-file-input');
+            const submitBtn = document.getElementById('btn-submit-essay');
+            const codeDisplay = document.getElementById('generated-code-display');
+            const successBox = document.getElementById('upload-success-box');
+            if (alertEl) alertEl.classList.toggle('hidden', !blocked);
+            if (dropzone) {
+                dropzone.classList.toggle('opacity-50', blocked);
+                dropzone.classList.toggle('pointer-events-none', blocked);
+            }
+            if (fileInput) fileInput.disabled = blocked;
+            if (blocked && submitBtn) submitBtn.disabled = true;
+            if (alreadySent) {
+                if (codeDisplay) codeDisplay.textContent = state.sentByRound[state.roundId];
+                if (successBox) successBox.classList.remove('hidden');
+            }
+        }
+
+        function syncUI() {
+            if (isLiveStarted()) state.liveWasOpened = true;
+
+            document.getElementById('bar-theme-text').textContent = state.theme;
+            document.getElementById('bar-count-text').textContent = `${state.submissions.length} ${state.submissions.length === 1 ? 'enviada' : 'enviadas'}`;
+            document.getElementById('home-round-id').textContent = state.roundId;
+            document.getElementById('home-hero-theme').textContent = `TEMA: ${state.theme}`;
+            document.getElementById('home-welcome-message').textContent = state.welcomeMessage;
+            document.getElementById('home-deadline-text').textContent = formatDateTime(state.deadline);
+            document.getElementById('home-live-text').textContent = formatDateTime(state.liveDateTime);
+            document.getElementById('home-next-round-text').textContent = state.nextRoundPeriod || 'A confirmar';
+            document.getElementById('home-next-round-timeline').textContent = state.nextRoundPeriod || 'A confirmar';
+
+            renderUpcomingSchedule();
+            renderProcessTimeline();
+            const setInputVal = (id, val) => {
+                const el = document.getElementById(id);
+                if (el && (document.activeElement ? document.activeElement.id : '') !== id) el.value = val;
+            };
+            const phaseSelect = document.getElementById('admin-phase-select');
+            if (phaseSelect) phaseSelect.value = String(getEffectivePhaseIndex());
+
+            const totalRounds = state.history.length + (state.roundStatus === 'open' ? 1 : 0);
+            const totalSubmitted = state.history.reduce((s, h) => s + (Number(h.count) || 0), 0) + state.submissions.length;
+
+            const historyDrawnCount = state.history.reduce((s, h) => s + (Number(h.drawnCount) || 0), 0);
+            const currentDrawnCount = Array.from(new Set(state.drawnCodes || [])).length;
+            const totalCorrected = historyDrawnCount + currentDrawnCount;
+
+            const currentSummary = computeScoreSummary(state.scores);
+            const pastFinalScores = state.history.map(h => h.avgScore).filter(v => typeof v === 'number' && !isNaN(v));
+            const allFinalScores = currentSummary.avgTotal !== null ? [...pastFinalScores, currentSummary.avgTotal] : pastFinalScores;
+            const globalAvg = allFinalScores.length ? (allFinalScores.reduce((a, b) => a + b, 0) / allFinalScores.length).toFixed(1) : '--';
+
+            document.getElementById('stat-total-rounds').textContent = String(Math.max(1, totalRounds));
+            document.getElementById('stat-total-submitted').textContent = String(totalSubmitted);
+            document.getElementById('stat-total-corrected').textContent = String(totalCorrected);
+            document.getElementById('stat-avg-score').textContent = state.averagesAuthorized ? globalAvg : 'Oculta';
+
+            const uniqueThemes = Array.from(new Set([state.theme, ...state.history.map(h => h.theme)].filter(Boolean)));
+            document.getElementById('stat-themes-list').innerHTML = uniqueThemes.slice(0, 4).map(t => `<span class="px-2.5 py-0.5 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-xs font-medium text-indigo-100 truncate max-w-full">${t}</span>`).join('');
+
+            setInputVal('admin-theme-input', state.theme);
+            setInputVal('admin-welcome-input', state.welcomeMessage);
+            setInputVal('admin-deadline-input', state.deadline || '');
+            setInputVal('admin-live-datetime-input', state.liveDateTime || '');
+            setInputVal('admin-next-round-input', state.nextRoundPeriod || '');
+            setInputVal('admin-round-id-input', state.roundId);
+            const dangerFolder = document.getElementById('admin-danger-folder');
+            if (dangerFolder) dangerFolder.textContent = state.roundId;
+            setInputVal('admin-webhook-input', state.driveWebhookUrl || '');
+            setInputVal('admin-question-url-input', state.questionUrl || '');
+            setInputVal('admin-answer-key-url-input', state.answerKeyUrl || '');
+            setInputVal('admin-whatsapp-url-input', state.whatsappGroupUrl || '');
+
+            const waUrl = String(state.whatsappGroupUrl || '').trim();
+            const waFooterBtn = document.getElementById('footer-whatsapp-btn');
+            const waHomeBtn = document.getElementById('home-whatsapp-btn');
+            if (waFooterBtn) waFooterBtn.href = waUrl || '#';
+            if (waHomeBtn) waHomeBtn.href = waUrl || '#';
+
+            const qBtn = document.getElementById('submit-question-download-btn');
+            const qBtnHome = document.getElementById('home-question-download-btn');
+            if (state.questionUrl) {
+                if (qBtn) qBtn.href = state.questionUrl;
+                if (qBtnHome) qBtnHome.href = state.questionUrl;
+                qBtn?.classList.remove('hidden'); qBtnHome?.classList.remove('hidden');
+            } else { qBtn?.classList.add('hidden'); qBtnHome?.classList.add('hidden'); }
+
+            const akBtn = document.getElementById('answer-key-download-btn');
+            if (state.answerKeyUrl) { if (akBtn) { akBtn.href = state.answerKeyUrl; akBtn.classList.remove('hidden'); } } else akBtn?.classList.add('hidden');
+
+            const toggleRoundBtn = document.getElementById('btn-toggle-round');
+            if (toggleRoundBtn) toggleRoundBtn.textContent = state.roundStatus === 'closed' ? 'Reabrir Rodada' : 'Encerrar Rodada';
+            const toggleLiveBtn = document.getElementById('btn-toggle-live');
+            if (toggleLiveBtn) toggleLiveBtn.textContent = state.isLiveOpen ? 'Finalizar LIVE' : 'Liberar Área da LIVE';
+            const toggleAvgBtn = document.getElementById('btn-toggle-averages');
+            if (toggleAvgBtn) toggleAvgBtn.textContent = state.averagesAuthorized ? 'Ocultar Médias do Participante' : 'Autorizar Exibição das Médias';
+
+            const auth = Boolean(state.averagesAuthorized);
+            document.getElementById('participant-averages-lock-note')?.classList.toggle('hidden', auth);
+            document.getElementById('participant-averages-values').classList.toggle('hidden', !auth);
+            const authBadge = document.getElementById('history-auth-badge');
+            authBadge.textContent = auth ? 'Médias autorizadas pelo ADM' : 'Médias ocultas (aguardando ADM)';
+            authBadge.className = auth
+                ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
+                : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40';
+
+            const fmtScore = v => (typeof v === 'number' ? v.toFixed(1) : '--');
+            document.getElementById('live-avg-content').textContent = fmtScore(currentSummary.avgContent);
+            document.getElementById('live-avg-grammar').textContent = fmtScore(currentSummary.avgGrammar);
+            document.getElementById('live-avg-structure').textContent = fmtScore(currentSummary.avgStructure);
+            document.getElementById('live-average-score').textContent = fmtScore(currentSummary.avgTotal);
+
+            const mask = v => (auth ? fmtScore(v) : '•••');
+            const currentRow = `
+                <tr class="bg-indigo-950/30">
+                    <td class="py-2.5 pr-3 font-mono font-bold text-indigo-300">${state.roundId} <span class="text-[10px] text-emerald-400">(Atual)</span></td>
+                    <td class="py-2.5 pr-3 text-slate-200">${state.liveDateTime ? formatDateTime(state.liveDateTime) : 'Em aberto'}</td>
+                    <td class="py-2.5 pr-3">${state.theme}</td>
+                    <td class="py-2.5 pr-3 text-center font-bold">${state.submissions.length}</td>
+                    <td class="py-2.5 pr-3 text-center font-bold text-indigo-300">${mask(currentSummary.avgContent)}</td>
+                    <td class="py-2.5 pr-3 text-center font-bold text-sky-300">${mask(currentSummary.avgGrammar)}</td>
+                    <td class="py-2.5 pr-3 text-center font-bold text-amber-300">${mask(currentSummary.avgStructure)}</td>
+                    <td class="py-2.5 text-center font-bold text-emerald-300">${mask(currentSummary.avgTotal)}</td>
+                </tr>`;
+            const pastRows = state.history.map(h => `
+                <tr>
+                    <td class="py-2.5 pr-3 font-mono text-slate-200">${h.roundId}</td>
+                    <td class="py-2.5 pr-3 text-slate-300">${h.date}</td>
+                    <td class="py-2.5 pr-3">${h.theme}</td>
+                    <td class="py-2.5 pr-3 text-center font-bold">${h.count ?? 0}</td>
+                    <td class="py-2.5 pr-3 text-center font-bold text-indigo-300">${mask(h.avgContent)}</td>
+                    <td class="py-2.5 pr-3 text-center font-bold text-sky-300">${mask(h.avgGrammar)}</td>
+                    <td class="py-2.5 pr-3 text-center font-bold text-amber-300">${mask(h.avgStructure)}</td>
+                    <td class="py-2.5 text-center font-bold text-emerald-300">${mask(h.avgScore)}</td>
+                </tr>`).join('');
+            document.getElementById('history-table-body').innerHTML = currentRow + pastRows;
+
+            syncParticipantAccessUI();
+            updateRouletteListUI();
+            renderAdminFeedbackModeration();
+            renderTestimonial();
+            startCountdown();
+            updateSubmitLockUI();
+            refreshIcons();
+        }
+
+        function startCountdown() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            const card = document.getElementById('submit-countdown-card');
+            const disp = document.getElementById('submit-countdown-display');
+            const pill = document.getElementById('bar-countdown-pill');
+            const pillText = document.getElementById('bar-countdown-text');
+            if (!state.deadline) { card?.classList.add('hidden'); pill?.classList.add('hidden'); state.isDeadlineExpired = false; return; }
+            card?.classList.remove('hidden'); pill?.classList.remove('hidden');
+            const target = new Date(state.deadline).getTime();
+            const tick = () => {
+                const prevExpired = state.isDeadlineExpired;
+                const diff = target - Date.now();
+                if (diff <= 0) { if (disp) disp.textContent = 'ENCERRADO'; if (pillText) pillText.textContent = 'ENCERRADO'; state.isDeadlineExpired = true; }
+                else {
+                    state.isDeadlineExpired = false;
+                    const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
+                    const txt = `${d}d ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+                    if (disp) disp.textContent = txt;
+                    if (pillText) pillText.textContent = txt;
+                }
+                if (prevExpired !== state.isDeadlineExpired) {
+                    renderProcessTimeline();
+                    refreshIcons();
+                }
+                updateSubmitLockUI();
+                syncParticipantAccessUI();
+            };
+            tick();
+            countdownInterval = setInterval(tick, 1000);
+        }
+
+        // ==================== ENVIO & AVALIAÇÃO ====================
+        function handleFileSelect(event) {
+            const file = event.target.files[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                state.selectedImageData = e.target.result; state.selectedMimeType = file.type || 'image/jpeg';
+                const img = document.getElementById('upload-preview-img');
+                if (file.type.startsWith('image/')) { img.src = e.target.result; img.classList.remove('hidden'); } else img.classList.add('hidden');
+                document.getElementById('upload-file-info').textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+                document.getElementById('upload-placeholder').classList.add('hidden');
+                document.getElementById('upload-preview-container').classList.remove('hidden');
+                document.getElementById('btn-submit-essay').disabled = false;
+            };
+            reader.readAsDataURL(file);
+        }
+        function resetUploadForm() { state.selectedImageData = null; document.getElementById('essay-file-input').value = ''; document.getElementById('upload-placeholder').classList.remove('hidden'); document.getElementById('upload-preview-container').classList.add('hidden'); document.getElementById('upload-success-box').classList.add('hidden'); document.getElementById('btn-submit-essay').disabled = true; }
+
+        async function handleUploadSubmit(event) {
+            event.preventDefault();
+            if (hasSentInCurrentRound() || !state.selectedImageData) return;
+            document.getElementById('btn-submit-essay').disabled = true;
+            const code = `DISC-${Math.floor(1000 + Math.random() * 9000)}`;
+            let driveFileId = '', driveFileUrl = '', driveDownloadUrl = '';
+            if (state.driveWebhookUrl) {
+                try {
+                    const res = await fetch(state.driveWebhookUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'upload', roundFolder: state.roundId, code, imageData: state.selectedImageData, mimeType: state.selectedMimeType }) });
+                    const data = await res.json();
+                    if (data && data.ok) { driveFileId = data.fileId || ''; driveFileUrl = data.fileUrl || ''; driveDownloadUrl = data.downloadUrl || ''; }
+                } catch (e) {}
+            }
+            state.submissions.push({ code, mimeType: state.selectedMimeType, imageData: state.selectedImageData, fileId: driveFileId, fileUrl: driveFileUrl, downloadUrl: driveDownloadUrl, createdAt: new Date().toISOString() });
+            state.sentByRound[state.roundId] = code;
+            saveState(); syncUI(); await pushStateToDriveNow();
+            document.getElementById('generated-code-display').textContent = code;
+            document.getElementById('upload-success-box').classList.remove('hidden');
+            showToast(`Discursiva enviada! Senha: ${code}`, 'success');
+        }
+
+        function copyGeneratedCode() {
+            const t = document.createElement('textarea');
+            t.value = document.getElementById('generated-code-display').textContent.trim();
+            document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
+            showToast('Código copiado!', 'success');
+        }
+
+        function unlockParticipantArea() {
+            const code = document.getElementById('participant-code-input').value.trim().toUpperCase();
+            if (!code.startsWith('DISC-') || code.length < 7) return showToast('Informe um código válido (ex.: DISC-7749).', 'error');
+            const known = (state.submissions || []).map(s => String(s.code || '').toUpperCase());
+            const localCode = String((state.sentByRound && state.sentByRound[state.roundId]) || '').toUpperCase();
+            if (known.length > 0 && !known.includes(code) && code !== localCode) {
+                return showToast('Código não encontrado nesta rodada.', 'error');
+            }
+            if (!isLiveStarted()) {
+                state.participantAuthorized = false;
+                syncParticipantAccessUI();
+                return showToast('Acesso negado: aguarde o início da LIVE online ou autorização do ADM.', 'error');
+            }
+            state.participantAuthorized = true;
+            syncParticipantAccessUI();
+            const btn = document.getElementById('winner-download-btn');
+            const status = document.getElementById('winner-download-status');
+            if (state.currentWinner && (state.currentWinner.downloadUrl || state.currentWinner.imageData)) {
+                btn?.classList.remove('hidden');
+                if (status) status.textContent = `Discursiva sorteada (${state.currentWinner.code}) pronta para download!`;
+            } else {
+                btn?.classList.add('hidden');
+                if (status) status.textContent = 'Aguardando o sorteio na LIVE ao vivo.';
+            }
+            showToast('Área do participante desbloqueada!', 'success');
+            refreshIcons();
+        }
+
+        async function submitParticipantScore() {
+            if (!isLiveStarted() || !state.participantAuthorized) return showToast('Acesso bloqueado: aguarde o início da LIVE.', 'error');
+            const c = parseFloat(document.getElementById('participant-score-content').value);
+            const g = parseFloat(document.getElementById('participant-score-grammar').value);
+            const s = parseFloat(document.getElementById('participant-score-structure').value);
+            if (isNaN(c) || c < 0 || c > 13) return showToast('Conteúdo deve ser entre 0 e 13.', 'error');
+            if (isNaN(g) || g < 0 || g > 5) return showToast('Gramática deve ser entre 0 e 5.', 'error');
+            if (isNaN(s) || s < 0 || s > 2) return showToast('Estrutura deve ser entre 0 e 2.', 'error');
+            const total = round1(c + g + s);
+            state.scores.push({ content: round1(c), grammar: round1(g), structure: round1(s), total });
+            state.manualPhaseOverride = false;
+            document.getElementById('participant-score-content').value = '';
+            document.getElementById('participant-score-grammar').value = '';
+            document.getElementById('participant-score-structure').value = '';
+            saveState(); syncUI(); await pushStateToDriveNow();
+            showToast(`Nota enviada: ${total.toFixed(1)}/20!`, 'success');
+        }
+
+        async function downloadCurrentWinnerEssay() {
+            if (!state.currentWinner) return;
+            if (state.currentWinner.downloadUrl) return window.open(state.currentWinner.downloadUrl, '_blank', 'noopener,noreferrer');
+            if (state.currentWinner.imageData) {
+                const a = document.createElement('a'); a.href = state.currentWinner.imageData; a.download = `${state.currentWinner.code}.jpg`;
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            }
+        }
+
+        // ==================== ROLETA & VISUALIZADOR ====================
+        function updateRouletteListUI() {
+            const n = state.submissions.length;
+            document.getElementById('roulette-count-badge').textContent = `${n} ${n === 1 ? 'discursiva' : 'discursivas'}`;
+            document.getElementById('roulette-codes-list').innerHTML = n === 0
+                ? '<p class="text-xs text-slate-400">Nenhuma discursiva enviada ainda.</p>'
+                : state.submissions.map(s => `<button type="button" onclick="openSubmissionByCode('${s.code}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-xs font-mono font-bold text-slate-100 border border-slate-700">${s.code}</button>`).join('');
+        }
+
+        function drawRoulette(offset = 0) {
+            const canvas = document.getElementById('roulette-canvas'); if (!canvas) return;
+            const ctx = canvas.getContext('2d'); canvas.width = 320; canvas.height = 320;
+            const c = 160, r = 154, items = state.submissions.length ? state.submissions.map(s => s.code) : ['SEM ENVIOS'];
+            const colors = ['#4f46e5', '#7c3aed', '#0284c7', '#059669', '#d97706', '#e11d48'];
+            const arc = (2 * Math.PI) / items.length;
+            items.forEach((lbl, i) => {
+                const start = offset + i * arc;
+                ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, r, start, start + arc); ctx.closePath();
+                ctx.fillStyle = state.submissions.length ? colors[i % colors.length] : '#1e293b'; ctx.fill();
+                ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.stroke();
+                ctx.save(); ctx.translate(c, c); ctx.rotate(start + arc / 2); ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = 'bold 14px Inter, sans-serif'; ctx.fillText(lbl, r - 16, 5); ctx.restore();
+            });
+            ctx.beginPath(); ctx.arc(c, c, 20, 0, 2 * Math.PI); ctx.fillStyle = '#0f172a'; ctx.fill();
+            ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 4; ctx.stroke();
+        }
+
+        function spinRoulette() {
+            if (state.isSpinning || state.submissions.length === 0) return showToast('Envie uma discursiva primeiro.', 'error');
+            state.isSpinning = true; document.getElementById('btn-spin-roulette').disabled = true;
+            const wIdx = Math.floor(Math.random() * state.submissions.length);
+            const arc = (2 * Math.PI) / state.submissions.length, start = state.currentRotation;
+            const target = 6 * 2 * Math.PI + (3 * Math.PI / 2) - (wIdx * arc + arc / 2), t0 = performance.now();
+            const step = now => {
+                const p = Math.min((now - t0) / 3000, 1), ease = 1 - Math.pow(1 - p, 3);
+                state.currentRotation = start + (target - start) * ease; drawRoulette(state.currentRotation);
+                if (p < 1) requestAnimationFrame(step);
+                else {
+                    state.isSpinning = false;
+                    state.currentWinner = state.submissions[wIdx];
+                    if (!Array.isArray(state.drawnCodes)) state.drawnCodes = [];
+                    if (state.currentWinner && state.currentWinner.code && !state.drawnCodes.includes(state.currentWinner.code)) {
+                        state.drawnCodes.push(state.currentWinner.code);
+                    }
+                    state.manualPhaseOverride = false;
+                    saveState(); syncUI();
+                    document.getElementById('btn-spin-roulette').disabled = false; document.getElementById('btn-open-viewer').disabled = false;
+                    document.getElementById('winner-code-text').textContent = state.currentWinner.code; document.getElementById('winner-banner').classList.remove('hidden');
+                    showToast(`Sorteada: ${state.currentWinner.code}!`, 'success');
+                }
+            };
+            requestAnimationFrame(step);
+        }
+
+        function openCurrentWinnerViewer() { if (state.currentWinner) openViewer(state.currentWinner); }
+        function openSubmissionByCode(code) { const f = state.submissions.find(s => s.code === code); if (f) { state.currentWinner = f; openViewer(f); } }
+        function openViewer(item) {
+            document.getElementById('viewer-code-label').textContent = item.code; resetViewer();
+            const img = document.getElementById('viewer-image'), pdf = document.getElementById('viewer-pdf'), fallback = document.getElementById('viewer-drive-fallback');
+            img.classList.add('hidden'); pdf.classList.add('hidden'); fallback.classList.add('hidden');
+            document.getElementById('viewer-modal').classList.remove('hidden');
+            if (item.imageData && item.imageData.startsWith('data:application/pdf')) { pdf.src = item.imageData; pdf.classList.remove('hidden'); }
+            else if (item.imageData) { img.src = item.imageData; img.classList.remove('hidden'); }
+            else if (item.fileUrl || item.fileId) {
+                const url = item.fileUrl || `https://drive.google.com/file/d/${item.fileId}/preview`;
+                document.getElementById('viewer-drive-link').href = url;
+                document.getElementById('viewer-drive-status').textContent = 'Abra o arquivo diretamente no Google Drive.';
+                fallback.classList.remove('hidden');
+            }
+        }
+        function closeViewer() { document.getElementById('viewer-pdf').src = ''; document.getElementById('viewer-modal').classList.add('hidden'); }
+        function applyViewerStyles() {
+            const img = document.getElementById('viewer-image'); if (!img) return;
+            img.style.width = `${(800 * state.viewerZoom) / 100}px`; img.style.transform = `rotate(${state.viewerRotation}deg)`;
+            const f = []; if (state.filters.contrast) f.push('contrast(1.6)'); if (state.filters.bright) f.push('brightness(1.25)'); if (state.filters.bw) f.push('grayscale(1)');
+            img.style.filter = f.join(' '); document.getElementById('viewer-zoom-label').textContent = `${state.viewerZoom}%`;
+        }
+        function adjustZoom(d) { state.viewerZoom = Math.max(40, Math.min(300, state.viewerZoom + d)); applyViewerStyles(); }
+        function rotateViewer() { state.viewerRotation = (state.viewerRotation + 90) % 360; applyViewerStyles(); }
+        function toggleFilter(k) { state.filters[k] = !state.filters[k]; applyViewerStyles(); }
+        function resetViewer() { state.viewerZoom = 100; state.viewerRotation = 0; state.filters = { contrast: false, bright: false, bw: false }; applyViewerStyles(); }
+
+        let isSyncingRemote = false;
+        async function syncRemoteSafe(showNotice = false) {
+            if (isSyncingRemote || state.isSpinning) return;
+            isSyncingRemote = true;
+            try { const r = await loadStateFromDrive(); if (r.ok && showNotice) showToast('Sincronizado com o Drive!', 'info'); }
+            finally { isSyncingRemote = false; }
+        }
+
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncRemoteSafe(false); });
+        window.onload = async function() {
+            loadState();
+            syncUI();
+            drawRoulette();
+            startTestimonialCarousel();
+            loadDailyMotivationQuote();
+            refreshIcons();
+            await syncRemoteSafe(false);
+            setInterval(() => { if (document.visibilityState === 'visible') syncRemoteSafe(false); }, 20000);
+        };
+    </script>
+</body>
+</html>
